@@ -321,7 +321,7 @@ fun AppSidebar(
                                     horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(
-                                        text = "QUICK ACCESS",
+                                        text = "ACCESO RÁPIDO",
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = colors.onSurfaceVariant.copy(alpha = 0.65f),

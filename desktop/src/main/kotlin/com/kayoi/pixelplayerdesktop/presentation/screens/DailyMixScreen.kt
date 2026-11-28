@@ -429,16 +429,9 @@ private fun rememberDailyMixTitleStyle(fontSize: TextUnit = 44.sp): TextStyle {
         TextStyle(
             fontFamily = FontFamily(
                 Font(
-                    "font/gflex_variable.ttf",
-                    weight = FontWeight(760),
-                    variationSettings = FontVariation.Settings(
-                        FontVariation.weight(436),
-                        FontVariation.width(102f),
-                        FontVariation.Setting("ROND", 100f),
-                        FontVariation.Setting("XTRA", 520f),
-                        FontVariation.Setting("YOPQ", 90f),
-                        FontVariation.Setting("YTLC", 505f)
-                    )
+                    "font/nunito_variable.ttf",
+                    weight = FontWeight.ExtraBold,
+                    variationSettings = FontVariation.Settings(FontVariation.weight(800))
                 )
             ),
             fontWeight = FontWeight(760),

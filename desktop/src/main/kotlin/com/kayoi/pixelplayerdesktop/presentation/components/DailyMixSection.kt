@@ -302,17 +302,9 @@ private fun rememberDailyMixTitleStyle(isCompact: Boolean = false): TextStyle {
         TextStyle(
             fontFamily = FontFamily(
                 Font(
-                    "font/gflex_variable.ttf",
-                    weight = FontWeight(630),
-                    variationSettings = FontVariation.Settings(
-                        FontVariation.weight(630),
-                        FontVariation.width(136f),
-                        FontVariation.grade(40),
-                        FontVariation.Setting("ROND", 100f),
-                        FontVariation.Setting("XTRA", 520f),
-                        FontVariation.Setting("YOPQ", 90f),
-                        FontVariation.Setting("YTLC", 505f)
-                    )
+                    "font/nunito_variable.ttf",
+                    weight = FontWeight.Bold,
+                    variationSettings = FontVariation.Settings(FontVariation.weight(700))
                 )
             ),
             fontWeight = FontWeight(630),

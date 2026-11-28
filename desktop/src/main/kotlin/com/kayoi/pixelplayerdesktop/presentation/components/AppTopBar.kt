@@ -106,7 +106,7 @@ fun AppTopBar(
         }
 
         val placeholder = when {
-            searchBarWidth >= 260.dp -> "Search $targetName... (Ctrl+K)"
+            searchBarWidth >= 260.dp -> "Buscar $targetName... (Ctrl+K)"
             searchBarWidth >= 180.dp -> "Search $targetName..."
             else -> "Buscar..."
         }

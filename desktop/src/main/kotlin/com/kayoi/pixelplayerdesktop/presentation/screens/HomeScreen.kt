@@ -349,16 +349,9 @@ private fun rememberYourMixTitleStyle(isCompact: Boolean = false): TextStyle {
         TextStyle(
             fontFamily = FontFamily(
                 Font(
-                    "font/gflex_variable.ttf",
-                    weight = FontWeight(760),
-                    variationSettings = FontVariation.Settings(
-                        FontVariation.weight(636),
-                        FontVariation.width(152f),
-                        FontVariation.Setting("ROND", 50f),
-                        FontVariation.Setting("XTRA", 520f),
-                        FontVariation.Setting("YOPQ", 90f),
-                        FontVariation.Setting("YTLC", 505f)
-                    )
+                    "font/nunito_variable.ttf",
+                    weight = FontWeight.ExtraBold,
+                    variationSettings = FontVariation.Settings(FontVariation.weight(800))
                 )
             ),
             fontWeight = FontWeight(760),
