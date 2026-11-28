@@ -41,7 +41,8 @@ import com.melo.desktop.ui.screens.LibraryScreen
 import com.melo.desktop.ui.screens.SimpleListScreen
 import com.melo.desktop.ui.screens.PlaceholderScreen
 import com.melo.desktop.ui.screens.PlayerScreen
-import com.melo.desktop.ui.screens.SettingsScreen
+import com.melo.desktop.ui.screens.QueuePanel
+import com.melo.desktop.ui.screens.SettingsHubScreen
 import com.melo.desktop.ui.screens.StatsScreen
 import kotlinx.coroutines.launch
 import java.io.File
@@ -56,9 +57,9 @@ private val SidebarItems = listOf(
     SidebarItem("folders", "Carpetas", MeloIconName.Folders),
     SidebarItem("liked", "Favoritos", MeloIconName.Liked),
     SidebarItem("quick", "ACCESO RÁPIDO", isHeader = true),
-    SidebarItem("recent", "Añadidos recientemente", MeloIconName.Recent),
-    SidebarItem("recent", "Más escuchados", MeloIconName.Stats),
-    SidebarItem("recent", "Reproducidos recientemente", MeloIconName.History),
+    SidebarItem("added", "Añadidos recientemente", MeloIconName.Recent),
+    SidebarItem("most", "Más escuchados", MeloIconName.Stats),
+    SidebarItem("played", "Reproducidos recientemente", MeloIconName.History),
     SidebarItem("stats", "Estadísticas", MeloIconName.Stats),
     SidebarItem("settings", "Ajustes", MeloIconName.Settings)
 )
@@ -70,6 +71,8 @@ fun MeloShell(settingsStore: SettingsStore) {
     var selected by remember { mutableStateOf("home") }
     var songs by remember { mutableStateOf<List<Song>>(emptyList()) }
     var currentSong by remember { mutableStateOf<Song?>(null) }
+    var playerExpanded by remember { mutableStateOf(false) }
+    var queueOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     val visibleSongs = remember(searchQuery, songs) {
         if (searchQuery.isBlank()) songs else songs.filter {
@@ -145,6 +148,22 @@ fun MeloShell(settingsStore: SettingsStore) {
                 }
 
                 androidx.compose.foundation.layout.Row(Modifier.weight(1f)) {
+                    if (playerExpanded) {
+                        PlayerScreen(
+                            song = currentSong,
+                            isPlaying = isPlaying,
+                            settings = settings,
+                            lyrics = lyrics,
+                            positionMs = positionMs,
+                            expanded = true,
+                            onExpand = { playerExpanded = false },
+                            onToggleQueue = { queueOpen = !queueOpen },
+                            queueOpen = queueOpen,
+                            onPlayPause = { if (isPlaying) mixer.pause() else mixer.play() },
+                            onToggleCrossfade = { settingsStore.update { it.copy(crossfade = !it.crossfade) } }
+                        )
+                        return@Row
+                    }
                     when (selected) {
                         "home" -> HomeScreen(visibleSongs) { play(it) }
                         "library" -> LibraryScreen(visibleSongs) { play(it) }
@@ -152,27 +171,33 @@ fun MeloShell(settingsStore: SettingsStore) {
                         "artists" -> ArtistsScreen(visibleSongs) { play(it) }
                         "folders" -> FoldersScreen(visibleSongs) { play(it) }
                         "liked" -> SimpleListScreen("Favoritos", emptyList(), "Aún no hay favoritos.") { play(it) }
-                        "recent" -> SimpleListScreen("Recientes", visibleSongs.take(10), "Aún no hay reproducciones.") { play(it) }
+                        "added" -> SimpleListScreen("Añadidos recientemente", visibleSongs.take(12), "Aún no hay canciones.") { play(it) }
+                        "most" -> SimpleListScreen("Más escuchados", emptyList(), "Escucha canciones para ver tus favoritos.") { play(it) }
+                        "played" -> SimpleListScreen("Reproducidos recientemente", visibleSongs.take(10), "Aún no hay reproducciones.") { play(it) }
                         "playlists" -> SimpleListScreen("Playlists", emptyList(), "Crea tu primera playlist desde la biblioteca.") { play(it) }
                         "stats" -> StatsScreen()
-                        "settings" -> SettingsScreen(settings) { settingsStore.update { _ -> it } }
+                        "settings" -> SettingsHubScreen(settings) { settingsStore.update { _ -> it } }
                         else -> PlaceholderScreen(selected.replaceFirstChar { it.uppercase() })
                     }
                 }
 
+                if (queueOpen && currentSong != null) {
+                    QueuePanel(songs, currentSong) { play(it) }
+                }
+
                 // Player stays docked below the content, like Melo Android's mini-player.
-                if (currentSong != null && selected != "settings") {
-                    androidx.compose.foundation.layout.Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(300.dp)
-                    ) {
+                if (currentSong != null && selected != "settings" && !playerExpanded) {
+                    androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth().height(90.dp)) {
                         PlayerScreen(
                             song = currentSong,
                             isPlaying = isPlaying,
                             settings = settings,
                             lyrics = lyrics,
                             positionMs = positionMs,
+                            expanded = false,
+                            onExpand = { playerExpanded = true },
+                            onToggleQueue = { queueOpen = !queueOpen },
+                            queueOpen = queueOpen,
                             onPlayPause = {
                                 if (isPlaying) mixer.pause() else mixer.play()
                             },

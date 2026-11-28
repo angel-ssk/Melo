@@ -19,7 +19,7 @@ import org.jetbrains.skia.Image
 import java.io.File
 
 @Composable
-fun ArtworkImage(path: String?, size: Dp = 44.dp) {
+fun ArtworkImage(path: String?, size: Dp = 44.dp, modifier: Modifier = Modifier) {
     val bitmap = remember(path) {
         path?.let {
             runCatching {
@@ -27,11 +27,11 @@ fun ArtworkImage(path: String?, size: Dp = 44.dp) {
             }.getOrNull()
         }
     }
-    val modifier = Modifier.size(size).clip(SquircleShape)
+    val imageModifier = modifier.size(size).clip(SquircleShape)
     if (bitmap != null) {
-        Image(bitmap = bitmap, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
+        Image(bitmap = bitmap, contentDescription = null, modifier = imageModifier, contentScale = ContentScale.Crop)
     } else {
-        Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+        Box(imageModifier.background(MaterialTheme.colorScheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
             MeloIcon(MeloIconName.Songs)
         }
     }
