@@ -106,6 +106,7 @@ import androidx.compose.ui.Modifier
 import com.melo.player.ui.LocalMiniPlayerPadding
 import com.melo.player.ui.UiConstants
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextOverflow
@@ -1747,17 +1748,15 @@ private fun LocalNavigationContent(
                                 // Nine-piece Melo cookie, rotating slowly clockwise.
                                 val cookieShape = com.melo.player.shared.presentation.components.common
                                     .rememberExpressiveShape("COOKIE_9")
-                                val cookieRotation by rememberInfiniteTransition(label = "searchCookie")
-                                    .animateFloat(
-                                        initialValue = 0f,
-                                        targetValue = if (com.melo.player.MeloApplication.isLowRam ||
-                                            !com.melo.player.MeloApplication.isForeground) 0f else 360f,
-                                        animationSpec = infiniteRepeatable(
-                                            animation = tween(14000, easing = LinearEasing),
-                                            repeatMode = RepeatMode.Restart
-                                        ),
-                                        label = "searchCookieRotation"
-                                    )
+                                var cookieRotation by remember {
+                                    androidx.compose.runtime.mutableFloatStateOf(0f)
+                                }
+                                LaunchedEffect(Unit) {
+                                    while (true) {
+                                        kotlinx.coroutines.delay(16)
+                                        cookieRotation = (cookieRotation + (360f / 14000f) * 16f) % 360f
+                                    }
+                                }
 
                                 Box(
                                     modifier = Modifier
@@ -1787,13 +1786,15 @@ private fun LocalNavigationContent(
                                 ) {
                                     // Only the expressive nine-piece shape rotates;
                                     // the magnifier stays perfectly still.
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxSize()
-                                            .clip(cookieShape)
-                                            .background(MaterialTheme.colorScheme.primary)
-                                            .graphicsLayer { rotationZ = cookieRotation }
-                                    )
+                                    val cookieColor = MaterialTheme.colorScheme.primary
+                                    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                                        val outline = cookieShape.createOutline(size, layoutDirection, this)
+                                        if (outline is androidx.compose.ui.graphics.Outline.Generic) {
+                                            rotate(cookieRotation) {
+                                                drawPath(outline.path, cookieColor)
+                                            }
+                                        }
+                                    }
                                     Icon(
                                         imageVector = MeloIcons.Search,
                                         contentDescription = stringResource(R.string.cd_search),

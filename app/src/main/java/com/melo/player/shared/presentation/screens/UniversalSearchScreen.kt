@@ -52,6 +52,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -590,17 +591,15 @@ fun UniversalSearchScreen(
 
                                 // Only the nine-piece Material shape rotates slowly clockwise;
                                 // the magnifying glass icon stays perfectly still.
-                                val cookieRotation by rememberInfiniteTransition(label = "searchCookie")
-                                    .animateFloat(
-                                        initialValue = 0f,
-                                        targetValue = if (com.melo.player.MeloApplication.isLowRam ||
-                                            !com.melo.player.MeloApplication.isForeground) 0f else 360f,
-                                        animationSpec = infiniteRepeatable(
-                                            animation = tween(14000, easing = LinearEasing),
-                                            repeatMode = RepeatMode.Restart
-                                        ),
-                                        label = "searchCookieRotation"
-                                    )
+                                var cookieRotation by remember {
+                                    mutableFloatStateOf(0f)
+                                }
+                                LaunchedEffect(Unit) {
+                                    while (true) {
+                                        delay(16)
+                                        cookieRotation = (cookieRotation + (360f / 14000f) * 16f) % 360f
+                                    }
+                                }
 
                                 Column(
                                     modifier = Modifier
@@ -649,13 +648,14 @@ fun UniversalSearchScreen(
                                             }
                                         }
                                         // Rotating shape only — no children, so the icon cannot spin.
-                                        Box(
-                                            modifier = Modifier
-                                                .size(96.dp)
-                                                .clip(cookieShape)
-                                                .background(containerColor)
-                                                .graphicsLayer { rotationZ = cookieRotation }
-                                        )
+                                        androidx.compose.foundation.Canvas(Modifier.size(96.dp)) {
+                                            val outline = cookieShape.createOutline(size, layoutDirection, this)
+                                            if (outline is androidx.compose.ui.graphics.Outline.Generic) {
+                                                rotate(cookieRotation) {
+                                                    drawPath(outline.path, containerColor)
+                                                }
+                                            }
+                                        }
                                         // Static magnifier layered above the spinning shape.
                                         Box(
                                             modifier = Modifier.size(96.dp),
