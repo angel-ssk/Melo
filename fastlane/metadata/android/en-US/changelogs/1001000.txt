@@ -1,0 +1,9 @@
+Melo 1.1
+
+- Fixed word-by-word lyrics spacing and added sync presets.
+- Full external lyrics support and caches with TTL.
+- Library: multi-disc folders, folder whitelist and background scanning.
+- Playback: crossfade, stable queue and audio buffers released on close.
+- Stats computed off the main thread.
+- Animated nine-piece expressive cookie in search.
+- Spanish UI with Nunito and updated screenshots.

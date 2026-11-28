@@ -1754,7 +1754,10 @@ private fun LocalNavigationContent(
                                 LaunchedEffect(Unit) {
                                     while (true) {
                                         kotlinx.coroutines.delay(16)
-                                        cookieRotation = (cookieRotation + (360f / 14000f) * 16f) % 360f
+                                        if (!com.melo.player.MeloApplication.isLowRam &&
+                                            com.melo.player.MeloApplication.isForeground) {
+                                            cookieRotation = (cookieRotation + (360f / 14000f) * 16f) % 360f
+                                        }
                                     }
                                 }
 

@@ -1,0 +1,9 @@
+Melo 1.1
+
+- Letras word-by-word corregidas (espacios) y presets de sincronización.
+- Letras externas completas y cachés con caducidad (TTL).
+- Biblioteca: carpetas multi-disco, filtro de carpetas y escaneo en segundo plano.
+- Reproducción: crossfade, cola estable y buffers liberados al cerrar.
+- Estadísticas calculadas fuera del hilo principal.
+- Galleta expressive de 9 piezas animada en el buscador.
+- Interfaz en español con fuente Nunito y capturas actualizadas.

@@ -1,6 +1,6 @@
 Your Music, Your Melo
 
-Experience your music collection like never before. Melo is a beautiful, open-source Material You music player built for audiophiles, supporting both local and streaming playback. Enjoy high-quality audio with zero tracking and absolutely no ads.  
+Experience your music collection like never before. Melo is a beautiful, open-source Material You music player built for audiophiles, for local playback only — no streaming, no tracking, no ads.  
 
 🔊 Audiophile-Grade Sound
 • High-Res Audio: Preserves native sample rates and bit depths for pure, unaltered sound.
@@ -13,7 +13,7 @@ Experience your music collection like never before. Melo is a beautiful, open-so
 • Responsive Widgets: Control your music straight from your home screen with modern Material 3 layouts.  
 
 📚 Smart Library & Lyrics
-• Dual-Mode Playback: Seamlessly switch between your local music library and streaming servers (Subsonic, Navidrome, Jellyfin).
+• Local-Only Playback: your music library, with no servers or online services.
 • Synced Lyrics: Sing along with word-by-word highlighting via LRCLib, or use the local editor for custom offsets.
 • Ultimate Organization: Browse by Songs, Liked, Playlists, Albums, Artists, Album Artists, Dates, or the folder Explorer.
 • Multi-Select Power: Manage your queue, share, or delete multiple tracks at once with batch actions.

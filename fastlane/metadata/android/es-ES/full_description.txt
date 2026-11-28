@@ -1,6 +1,6 @@
-Tu música, tu ritmo
+Tu música, tu Melo
 
-Disfruta de tu colección musical como nunca antes. Melo es un reproductor de música Material You de código abierto y elegante, diseñado para audiófilos, compatible con reproducción local y en streaming. Disfruta de audio de alta calidad sin interrupciones ni anuncios.
+Disfruta de tu colección musical como nunca antes. Melo es un reproductor de música Material You de código abierto y elegante, diseñado para audiófilos, exclusivamente local y sin streaming. Disfruta de audio de alta calidad sin interrupciones ni anuncios.
 
 🔊 Sonido de calidad audiófila
 • Audio de alta resolución: Conserva las frecuencias de muestreo y profundidades de bits nativas para un sonido puro e inalterado.
@@ -13,7 +13,7 @@ Disfruta de tu colección musical como nunca antes. Melo es un reproductor de m�
 • Widgets adaptables: Controla tu música directamente desde la pantalla de inicio con modernos diseños Material 3.
 
 📚 Biblioteca y letras inteligentes
-• Reproducción en modo dual: Cambia fácilmente entre tu biblioteca de música local y los servidores de streaming.
+• Reproducción local: tu biblioteca, sin servidores ni servicios online.
 • Letras sincronizadas: Canta con el resaltado palabra por palabra mediante LRCLib o usa el editor local para personalizar el desfase.
 • Organización óptima: Explora tu música por canciones, álbumes, artistas, géneros, listas de reproducción o carpetas.
 • Selección múltiple: Gestiona tu cola, comparte o elimina varias pistas a la vez con acciones por lotes.

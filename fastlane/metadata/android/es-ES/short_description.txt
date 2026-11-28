@@ -1,1 +1,1 @@
-Tu música, tu ritmo: reproductor privado con diseño Material 3.
+Tu música, tu Melo: reproductor local privado con Material 3.

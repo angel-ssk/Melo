@@ -597,7 +597,10 @@ fun UniversalSearchScreen(
                                 LaunchedEffect(Unit) {
                                     while (true) {
                                         delay(16)
-                                        cookieRotation = (cookieRotation + (360f / 14000f) * 16f) % 360f
+                                        if (!com.melo.player.MeloApplication.isLowRam &&
+                                            com.melo.player.MeloApplication.isForeground) {
+                                            cookieRotation = (cookieRotation + (360f / 14000f) * 16f) % 360f
+                                        }
                                     }
                                 }
 
