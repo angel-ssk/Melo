@@ -30,6 +30,8 @@ class LibraryScanner {
                 var artist = parts.getOrNull(0)?.takeIf { parts.size > 1 } ?: "Artista desconocido"
                 var album = file.parentFile?.name ?: "Álbum desconocido"
                 var durationMs = 0L
+                var artworkPath: String? = File(file.parentFile, "cover.jpg")
+                    .takeIf { it.exists() }?.absolutePath
                 try {
                     val audio = AudioFileIO.read(file)
                     val tag = audio.tag
@@ -37,6 +39,15 @@ class LibraryScanner {
                     artist = tag?.getFirst(FieldKey.ARTIST)?.takeIf { it.isNotBlank() } ?: artist
                     album = tag?.getFirst(FieldKey.ALBUM)?.takeIf { it.isNotBlank() } ?: album
                     durationMs = audio.audioHeader?.trackLength?.times(1000L) ?: 0L
+                    val embedded = tag?.getFirstArtwork()
+                    val bytes = embedded?.binaryData
+                    if (bytes != null && bytes.isNotEmpty()) {
+                        val cacheDir = File(System.getProperty("user.home"), ".melo/desktop-artwork")
+                        cacheDir.mkdirs()
+                        val out = File(cacheDir, "${file.canonicalPath.hashCode()}.jpg")
+                        if (!out.exists()) out.writeBytes(bytes)
+                        artworkPath = out.absolutePath
+                    }
                 } catch (_: Exception) {
                     // Keep filename-derived metadata for malformed/unsupported files.
                 }
@@ -47,8 +58,7 @@ class LibraryScanner {
                     artist = artist,
                     album = album,
                     durationMs = durationMs,
-                    artworkPath = File(file.parentFile, "cover.jpg")
-                        .takeIf { it.exists() }?.absolutePath
+                    artworkPath = artworkPath
                 )
             }
             .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.title })

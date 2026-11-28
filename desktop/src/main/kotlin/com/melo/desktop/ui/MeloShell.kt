@@ -27,8 +27,12 @@ import com.melo.desktop.lyrics.LrcReader
 import com.melo.desktop.ui.components.CollapsibleSidebar
 import com.melo.desktop.ui.components.MeloIconName
 import com.melo.desktop.ui.components.SidebarItem
+import com.melo.desktop.ui.screens.AlbumsScreen
+import com.melo.desktop.ui.screens.ArtistsScreen
+import com.melo.desktop.ui.screens.FoldersScreen
 import com.melo.desktop.ui.screens.HomeScreen
 import com.melo.desktop.ui.screens.LibraryScreen
+import com.melo.desktop.ui.screens.SimpleListScreen
 import com.melo.desktop.ui.screens.PlaceholderScreen
 import com.melo.desktop.ui.screens.PlayerScreen
 import com.melo.desktop.ui.screens.SettingsScreen
@@ -39,7 +43,6 @@ import java.io.File
 private val SidebarItems = listOf(
     SidebarItem("home", "Inicio", MeloIconName.Home),
     SidebarItem("library", "Biblioteca", MeloIconName.Library),
-    SidebarItem("songs", "Canciones", MeloIconName.Songs),
     SidebarItem("albums", "Álbumes", MeloIconName.Albums),
     SidebarItem("artists", "Artistas", MeloIconName.Artists),
     SidebarItem("playlists", "Playlists", MeloIconName.Playlists),
@@ -110,8 +113,13 @@ fun MeloShell(settingsStore: SettingsStore) {
                 androidx.compose.foundation.layout.Row(Modifier.weight(1f)) {
                     when (selected) {
                         "home" -> HomeScreen(songs) { play(it) }
-                        "library", "songs", "albums", "artists", "playlists", "folders", "liked", "recent" ->
-                            LibraryScreen(songs) { play(it) }
+                        "library" -> LibraryScreen(songs) { play(it) }
+                        "albums" -> AlbumsScreen(songs) { play(it) }
+                        "artists" -> ArtistsScreen(songs) { play(it) }
+                        "folders" -> FoldersScreen(songs) { play(it) }
+                        "liked" -> SimpleListScreen("Favoritos", emptyList(), "Aún no hay favoritos.") { play(it) }
+                        "recent" -> SimpleListScreen("Recientes", songs.take(10), "Aún no hay reproducciones.") { play(it) }
+                        "playlists" -> SimpleListScreen("Playlists", emptyList(), "Crea tu primera playlist desde la biblioteca.") { play(it) }
                         "stats" -> StatsScreen()
                         "settings" -> SettingsScreen(settings) { settingsStore.update { _ -> it } }
                         else -> PlaceholderScreen(selected.replaceFirstChar { it.uppercase() })

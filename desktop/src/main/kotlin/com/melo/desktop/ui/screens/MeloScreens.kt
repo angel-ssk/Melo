@@ -32,6 +32,7 @@ import com.melo.desktop.data.MeloSettingsData
 import com.melo.desktop.data.Song
 import com.melo.desktop.lyrics.LyricLine
 import com.melo.desktop.lyrics.LrcReader
+import com.melo.desktop.ui.components.ArtworkImage
 import com.melo.desktop.ui.components.MeloIcon
 import com.melo.desktop.ui.components.MeloIconName
 import com.melo.desktop.ui.theme.SquircleShape
@@ -72,7 +73,7 @@ private fun SongRow(song: Song, onPlay: (Song) -> Unit) {
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        MeloIcon(MeloIconName.Songs, tint = MaterialTheme.colorScheme.primary)
+        ArtworkImage(song.artworkPath)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(song.title, style = MaterialTheme.typography.titleMedium)
@@ -189,6 +190,110 @@ fun StatsScreen() {
     Column(Modifier.fillMaxSize().padding(28.dp)) {
         Text("Estadísticas", style = MaterialTheme.typography.displaySmall)
         Text("Próximamente: tiempo de escucha y tendencias locales.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun AlbumsScreen(songs: List<Song>, onPlay: (Song) -> Unit) {
+    val albums = songs.groupBy { it.album }
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Álbumes", style = MaterialTheme.typography.displaySmall)
+        Text("${albums.size} álbumes", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(20.dp))
+        LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+            items(albums.keys.sorted()) { album ->
+                val first = albums[album]?.firstOrNull() ?: return@items
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .clickable { onPlay(first) }
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ArtworkImage(first.artworkPath, 52.dp)
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text(album, style = MaterialTheme.typography.titleMedium)
+                        Text(first.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ArtistsScreen(songs: List<Song>, onPlay: (Song) -> Unit) {
+    val artists = songs.groupBy { it.artist }
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Artistas", style = MaterialTheme.typography.displaySmall)
+        Text("${artists.size} artistas", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(20.dp))
+        LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+            items(artists.keys.sorted()) { artist ->
+                val first = artists[artist]?.firstOrNull() ?: return@items
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .clickable { onPlay(first) }
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ArtworkImage(first.artworkPath, 52.dp)
+                    Spacer(Modifier.width(14.dp))
+                    Text(artist, style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun FoldersScreen(songs: List<Song>, onPlay: (Song) -> Unit) {
+    val folders = songs.mapNotNull { song ->
+        song.path.substringBeforeLast('\\', "").takeIf { it.isNotBlank() }
+    }.distinct().sorted()
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Carpetas", style = MaterialTheme.typography.displaySmall)
+        Text("${folders.size} carpetas con música", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(20.dp))
+        LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+            items(folders) { folder ->
+                val first = songs.first { it.path.startsWith(folder) }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .clickable { onPlay(first) }
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    MeloIcon(MeloIconName.Folders, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(14.dp))
+                    Text(folder, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SimpleListScreen(title: String, songs: List<Song>, emptyMessage: String, onPlay: (Song) -> Unit) {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text(title, style = MaterialTheme.typography.displaySmall)
+        if (songs.isEmpty()) {
+            Text(emptyMessage, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            Spacer(Modifier.height(20.dp))
+            LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                items(songs) { song -> SongRow(song, onPlay) }
+            }
+        }
     }
 }
 
