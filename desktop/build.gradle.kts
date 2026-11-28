@@ -31,7 +31,7 @@ compose.desktop {
             packageVersion = "0.1.0"
             description = "Melo — tu música, tu Melo. Reproductor local."
             vendor = "Angel"
-            licenseFile.set(project.file("src/main/resources/font/OFL_Nunito.txt"))
+            licenseFile.set(project.file("src/main/composeResources/font/OFL_Nunito.txt"))
         }
     }
 }
