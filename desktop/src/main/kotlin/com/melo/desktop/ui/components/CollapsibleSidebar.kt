@@ -27,7 +27,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.melo.desktop.ui.theme.SquircleShape
 
-data class SidebarItem(val id: String, val label: String, val icon: String)
+data class SidebarItem(
+    val id: String,
+    val label: String,
+    val icon: String = "",
+    val isHeader: Boolean = false
+)
 
 @Composable
 fun CollapsibleSidebar(
@@ -64,6 +69,18 @@ fun CollapsibleSidebar(
         Spacer(Modifier.height(22.dp))
 
         items.forEach { item ->
+            if (item.isHeader) {
+                Spacer(Modifier.height(12.dp))
+                if (expanded) {
+                    Text(
+                        item.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)
+                    )
+                }
+                return@forEach
+            }
             val active = selected == item.id
             val bg by animateColorAsState(
                 if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent

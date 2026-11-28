@@ -19,7 +19,8 @@ data class MeloSettingsData(
     val repeatOne: Boolean = false,
     val shuffle: Boolean = false,
     val libraryFolders: List<String> = emptyList(),
-    val showLyrics: Boolean = true
+    val showLyrics: Boolean = true,
+    val uiScale: Float = 1f // 0.85 compacto · 1 normal · 1.15 grande
 )
 
 class SettingsStore(private val file: File = File(System.getProperty("user.home"), ".melo/desktop-settings.json")) {

@@ -3,9 +3,14 @@ package com.melo.desktop.ui
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -25,6 +30,7 @@ import com.melo.desktop.data.Song
 import com.melo.desktop.library.LibraryScanner
 import com.melo.desktop.lyrics.LrcReader
 import com.melo.desktop.ui.components.CollapsibleSidebar
+import com.melo.desktop.ui.components.MeloIcon
 import com.melo.desktop.ui.components.MeloIconName
 import com.melo.desktop.ui.components.SidebarItem
 import com.melo.desktop.ui.screens.AlbumsScreen
@@ -42,13 +48,17 @@ import java.io.File
 
 private val SidebarItems = listOf(
     SidebarItem("home", "Inicio", MeloIconName.Home),
+    SidebarItem("library", "LIBRERÍA", isHeader = true),
     SidebarItem("library", "Biblioteca", MeloIconName.Library),
     SidebarItem("albums", "Álbumes", MeloIconName.Albums),
     SidebarItem("artists", "Artistas", MeloIconName.Artists),
     SidebarItem("playlists", "Playlists", MeloIconName.Playlists),
     SidebarItem("folders", "Carpetas", MeloIconName.Folders),
     SidebarItem("liked", "Favoritos", MeloIconName.Liked),
-    SidebarItem("recent", "Recientes", MeloIconName.Recent),
+    SidebarItem("quick", "ACCESO RÁPIDO", isHeader = true),
+    SidebarItem("recent", "Añadidos recientemente", MeloIconName.Recent),
+    SidebarItem("recent", "Más escuchados", MeloIconName.Stats),
+    SidebarItem("recent", "Reproducidos recientemente", MeloIconName.History),
     SidebarItem("stats", "Estadísticas", MeloIconName.Stats),
     SidebarItem("settings", "Ajustes", MeloIconName.Settings)
 )
@@ -60,6 +70,13 @@ fun MeloShell(settingsStore: SettingsStore) {
     var selected by remember { mutableStateOf("home") }
     var songs by remember { mutableStateOf<List<Song>>(emptyList()) }
     var currentSong by remember { mutableStateOf<Song?>(null) }
+    var searchQuery by remember { mutableStateOf("") }
+    val visibleSongs = remember(searchQuery, songs) {
+        if (searchQuery.isBlank()) songs else songs.filter {
+            it.title.contains(searchQuery, true) || it.artist.contains(searchQuery, true) ||
+                it.album.contains(searchQuery, true)
+        }
+    }
 
     val mixer = remember {
         val (a, b) = AudioEngineFactory.createPair()
@@ -110,15 +127,32 @@ fun MeloShell(settingsStore: SettingsStore) {
             )
 
             androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                androidx.compose.foundation.layout.Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    MeloIcon(MeloIconName.ChevronLeft)
+                    MeloIcon(MeloIconName.ChevronRight)
+                    Spacer(Modifier.width(8.dp))
+                    TextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        modifier = Modifier.weight(1f),
+                        singleLine = true,
+                        placeholder = { androidx.compose.material3.Text("Buscar canciones, álbumes, artistas… (Ctrl+K)") }
+                    )
+                }
+
                 androidx.compose.foundation.layout.Row(Modifier.weight(1f)) {
                     when (selected) {
-                        "home" -> HomeScreen(songs) { play(it) }
-                        "library" -> LibraryScreen(songs) { play(it) }
-                        "albums" -> AlbumsScreen(songs) { play(it) }
-                        "artists" -> ArtistsScreen(songs) { play(it) }
-                        "folders" -> FoldersScreen(songs) { play(it) }
+                        "home" -> HomeScreen(visibleSongs) { play(it) }
+                        "library" -> LibraryScreen(visibleSongs) { play(it) }
+                        "albums" -> AlbumsScreen(visibleSongs) { play(it) }
+                        "artists" -> ArtistsScreen(visibleSongs) { play(it) }
+                        "folders" -> FoldersScreen(visibleSongs) { play(it) }
                         "liked" -> SimpleListScreen("Favoritos", emptyList(), "Aún no hay favoritos.") { play(it) }
-                        "recent" -> SimpleListScreen("Recientes", songs.take(10), "Aún no hay reproducciones.") { play(it) }
+                        "recent" -> SimpleListScreen("Recientes", visibleSongs.take(10), "Aún no hay reproducciones.") { play(it) }
                         "playlists" -> SimpleListScreen("Playlists", emptyList(), "Crea tu primera playlist desde la biblioteca.") { play(it) }
                         "stats" -> StatsScreen()
                         "settings" -> SettingsScreen(settings) { settingsStore.update { _ -> it } }

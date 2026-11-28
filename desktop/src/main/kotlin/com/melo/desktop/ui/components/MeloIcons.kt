@@ -37,6 +37,7 @@ object MeloIconName {
     const val Folders = "folder"
     const val Liked = "favorite"
     const val Recent = "history"
+    const val History = "history"
     const val Stats = "monitoring"
     const val Settings = "settings"
     const val Search = "search"
