@@ -1,0 +1,156 @@
+package com.melo.desktop.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import com.melo.desktop.audio.TransitionSettings
+import com.melo.desktop.data.MeloSettingsData
+import com.melo.desktop.data.Song
+import com.melo.desktop.ui.components.MeloIcon
+import com.melo.desktop.ui.components.MeloIconName
+import com.melo.desktop.ui.theme.SquircleShape
+
+@Composable
+fun HomeScreen(songs: List<Song>, onPlay: (Song) -> Unit) {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Tu música, tu Melo.", style = MaterialTheme.typography.displaySmall)
+        Spacer(Modifier.height(24.dp))
+        Text("Recién añadido", style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(12.dp))
+        LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            items(songs.take(20)) { song -> SongRow(song, onPlay) }
+        }
+    }
+}
+
+@Composable
+fun LibraryScreen(songs: List<Song>, onPlay: (Song) -> Unit) {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Biblioteca", style = MaterialTheme.typography.displaySmall)
+        Text("${songs.size} canciones locales", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(20.dp))
+        LazyColumn(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+            items(songs) { song -> SongRow(song, onPlay) }
+        }
+    }
+}
+
+@Composable
+private fun SongRow(song: Song, onPlay: (Song) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clickable { onPlay(song) }
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        MeloIcon(MeloIconName.Songs, tint = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(song.title, style = MaterialTheme.typography.titleMedium)
+            Text(song.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        MeloIcon(MeloIconName.Play)
+    }
+}
+
+@Composable
+fun PlayerScreen(
+    song: Song?,
+    isPlaying: Boolean,
+    settings: MeloSettingsData,
+    onPlayPause: () -> Unit,
+    onToggleCrossfade: () -> Unit
+) {
+    Column(Modifier.fillMaxSize().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text("Reproduciendo", style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(28.dp))
+        if (song != null) {
+            Text(song.title, style = MaterialTheme.typography.displaySmall)
+            Text(song.artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(28.dp))
+            Button(onClick = onPlayPause) {
+                MeloIcon(if (isPlaying) MeloIconName.Pause else MeloIconName.Play)
+                Spacer(Modifier.width(8.dp))
+                Text(if (isPlaying) "Pausar" else "Reproducir")
+            }
+        } else {
+            Text("Elige una canción en Inicio o Biblioteca.")
+        }
+        Spacer(Modifier.height(24.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(checked = settings.crossfade, onCheckedChange = { onToggleCrossfade() })
+            Spacer(Modifier.width(10.dp))
+            Text("Crossfade (${settings.crossfadeDurationMs} ms)")
+        }
+        Text(
+            "Modo: ${TransitionSettings(mode = com.melo.desktop.audio.TransitionMode.OVERLAP).mode}",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+fun SettingsScreen(settings: MeloSettingsData, onUpdate: (MeloSettingsData) -> Unit) {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Ajustes", style = MaterialTheme.typography.displaySmall)
+        Spacer(Modifier.height(20.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(checked = settings.basicMode, onCheckedChange = { onUpdate(settings.copy(basicMode = it)) })
+            Spacer(Modifier.width(10.dp))
+            Text("Experiencia ligera (Modo básico)")
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(checked = settings.crossfade, onCheckedChange = { onUpdate(settings.copy(crossfade = it)) })
+            Spacer(Modifier.width(10.dp))
+            Text("Crossfade")
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(checked = settings.crossfadeOnSkip, onCheckedChange = { onUpdate(settings.copy(crossfadeOnSkip = it)) })
+            Spacer(Modifier.width(10.dp))
+            Text("Crossfade al saltar")
+        }
+        Spacer(Modifier.height(12.dp))
+        Text("Duración: ${settings.crossfadeDurationMs} ms", style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+fun StatsScreen() {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text("Estadísticas", style = MaterialTheme.typography.displaySmall)
+        Text("Próximamente: tiempo de escucha y tendencias locales.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun PlaceholderScreen(title: String) {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        Text(title, style = MaterialTheme.typography.displaySmall)
+        Text("Espacio reservado para la función de Melo.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}

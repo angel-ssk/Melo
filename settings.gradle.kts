@@ -29,3 +29,7 @@ dependencyResolutionManagement {
 rootProject.name = "Melo"
 include(":app")
 include(":macrobenchmark")
+
+// Melo Desktop is an independent build so its Kotlin/Compose versions never
+// affect the Android release. Build with: .\gradlew.bat :desktop:run
+includeBuild("desktop")
