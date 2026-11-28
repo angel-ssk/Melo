@@ -185,7 +185,7 @@ fun DailyMixScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_play_arrow),
-                                contentDescription = "Play",
+                                contentDescription = "Reproducir",
                                 modifier = Modifier.size(if (isVeryCompact) 20.dp else 24.dp)
                             )
                             Spacer(Modifier.width(if (isVeryCompact) 4.dp else 8.dp))
@@ -215,12 +215,12 @@ fun DailyMixScreen(
                         ) {
                             Icon(
                                 painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                contentDescription = "Shuffle",
+                                contentDescription = "Aleatorio",
                                 modifier = Modifier.size(if (isVeryCompact) 18.dp else 22.dp)
                             )
                             Spacer(Modifier.width(if (isVeryCompact) 4.dp else 8.dp))
                             Text(
-                                text = "Shuffle",
+                                text = "Aleatorio",
                                 style = if (isVeryCompact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -404,7 +404,7 @@ private fun ExpressiveDailyMixHeader(
                 horizontalAlignment = Alignment.Start
             ) {
                 Text(
-                    text = "Daily Mix",
+                    text = "Melo Diario",
                     style = titleStyle,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface

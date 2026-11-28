@@ -260,7 +260,7 @@ fun QueueSidePanel(
 
                     Column {
                         Text(
-                            text = "Next Up",
+                            text = "A continuación",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = colors.onSurface

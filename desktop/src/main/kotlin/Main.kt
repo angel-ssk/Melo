@@ -355,15 +355,15 @@ fun main(args: Array<String> = emptyArray()) {
                     }
                 )
                 Item(
-                    text = if (playerInfo.isPlaying) "Pause" else "Play",
+                    text = if (playerInfo.isPlaying) "Pausar" else "Reproducir",
                     onClick = { playerViewModel.togglePlayPause() }
                 )
                 Item(
-                    text = "Next",
+                    text = "Siguiente",
                     onClick = { playerViewModel.playNext() }
                 )
                 Item(
-                    text = "Previous",
+                    text = "Anterior",
                     onClick = { playerViewModel.playPrevious() }
                 )
                 Separator()

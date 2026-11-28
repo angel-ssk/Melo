@@ -158,7 +158,7 @@ fun ArtistSettingsDetailScreen(
                                         ) {
                                             Icon(painterResource(Res.drawable.ic_rounded_restart_alt), contentDescription = null, modifier = Modifier.size(15.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("Reset", style = MaterialTheme.typography.labelSmall)
+                                            Text("Restablecer", style = MaterialTheme.typography.labelSmall)
                                         }
                                     }
 
@@ -195,7 +195,7 @@ fun ArtistSettingsDetailScreen(
                                     ) {
                                         Icon(painterResource(Res.drawable.ic_rounded_restart_alt), contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Reset", style = MaterialTheme.typography.labelMedium)
+                                        Text("Restablecer", style = MaterialTheme.typography.labelMedium)
                                     }
                                 }
                             }
@@ -318,7 +318,7 @@ fun ArtistSettingsDetailScreen(
                                         ) {
                                             Icon(painterResource(Res.drawable.ic_rounded_restart_alt), contentDescription = null, modifier = Modifier.size(15.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("Reset", style = MaterialTheme.typography.labelSmall)
+                                            Text("Restablecer", style = MaterialTheme.typography.labelSmall)
                                         }
                                     }
 
@@ -355,7 +355,7 @@ fun ArtistSettingsDetailScreen(
                                     ) {
                                         Icon(painterResource(Res.drawable.ic_rounded_restart_alt), contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Reset", style = MaterialTheme.typography.labelMedium)
+                                        Text("Restablecer", style = MaterialTheme.typography.labelMedium)
                                     }
                                 }
                             }

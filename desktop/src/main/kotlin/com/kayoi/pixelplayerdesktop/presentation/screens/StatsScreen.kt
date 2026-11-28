@@ -798,7 +798,7 @@ enum class RotationDimension(
         Res.drawable.ic_outlined_person
     ),
     Albums(
-        "Álvaros",
+        "Álbumes",
         "No top albums",
         "Albums you revisit often will appear here.",
         Res.drawable.ic_outlined_album

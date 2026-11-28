@@ -18,7 +18,7 @@ enum class BackupSection(
     ),
     FAVORITES(
         key = "favorites",
-        label = "Favorites",
+        label = "Favoritos",
         description = "Songs marked as favorite."
     ),
     LYRICS(

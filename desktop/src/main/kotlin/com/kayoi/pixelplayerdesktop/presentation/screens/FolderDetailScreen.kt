@@ -203,7 +203,7 @@ fun FolderDetailScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Play", fontWeight = FontWeight.Bold)
+                            Text("Reproducir", fontWeight = FontWeight.Bold)
                         }
 
                         FilledTonalButton(
@@ -222,7 +222,7 @@ fun FolderDetailScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Shuffle", fontWeight = FontWeight.SemiBold)
+                            Text("Aleatorio", fontWeight = FontWeight.SemiBold)
                         }
 
                         if (onBatchEditMetadata != null && folderSongs.isNotEmpty()) {
@@ -311,7 +311,7 @@ fun FolderDetailScreen(
                         ) {
                             Icon(painterResource(Res.drawable.ic_rounded_play_arrow), contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Play", fontWeight = FontWeight.Bold)
+                            Text("Reproducir", fontWeight = FontWeight.Bold)
                         }
 
                         FilledTonalButton(
@@ -326,7 +326,7 @@ fun FolderDetailScreen(
                         ) {
                             Icon(painterResource(Res.drawable.ic_rounded_shuffle), contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Shuffle", fontWeight = FontWeight.SemiBold)
+                            Text("Aleatorio", fontWeight = FontWeight.SemiBold)
                         }
 
                         if (onBatchEditMetadata != null && folderSongs.isNotEmpty()) {

@@ -21,10 +21,10 @@ enum class DesktopNavDestination(
     val icon: DrawableResource,
     val section: NavSection
 ) {
-    HOME("Home", Res.drawable.ic_rounded_home, NavSection.MENU),
+    HOME("Inicio", Res.drawable.ic_rounded_home, NavSection.MENU),
 
     SONGS("Canciones", Res.drawable.ic_rounded_music_note, NavSection.LIBRARY),
-    ALBUMS("Álvaros", Res.drawable.ic_rounded_album, NavSection.LIBRARY),
+    ALBUMS("Álbumes", Res.drawable.ic_rounded_album, NavSection.LIBRARY),
     ARTISTS("Artistas", Res.drawable.ic_artist, NavSection.LIBRARY),
     PLAYLISTS("Playlists", Res.drawable.ic_automirrored_rounded_playlist_play, NavSection.LIBRARY),
     FOLDERS("Carpetas", Res.drawable.ic_rounded_folder, NavSection.LIBRARY),

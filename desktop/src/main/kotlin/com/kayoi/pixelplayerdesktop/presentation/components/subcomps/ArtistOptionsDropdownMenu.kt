@@ -138,7 +138,7 @@ fun ArtistOptionsDropdownMenu(
 
             if (onPlay != null) {
                 DropdownMenuItem(
-                    text = { Text("Play", fontWeight = FontWeight.Medium) },
+                    text = { Text("Reproducir", fontWeight = FontWeight.Medium) },
                     leadingIcon = {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_play_arrow),

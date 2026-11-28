@@ -285,7 +285,7 @@ fun LibraryActionRow(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Shuffle",
+                                text = "Aleatorio",
                                 style = MaterialTheme.typography.labelLarge,
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 14.sp

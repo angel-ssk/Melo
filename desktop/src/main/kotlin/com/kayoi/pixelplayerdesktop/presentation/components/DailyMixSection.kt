@@ -151,7 +151,7 @@ private fun DailyMixHeader(
                         maxLines = 1
                     )
                     Text(
-                        text = "Based on History",
+                        text = "Basado en tu historial",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Medium,
                         fontSize = if (isCompact) 14.5.sp else 17.sp,
@@ -279,7 +279,7 @@ private fun ViewAllDailyMixButton(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Check all of Daily Mix",
+                text = "Ver todo Melo Diario",
                 style = MaterialTheme.typography.titleMedium,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.SemiBold

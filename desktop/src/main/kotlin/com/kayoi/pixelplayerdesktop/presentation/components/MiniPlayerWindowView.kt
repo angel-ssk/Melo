@@ -371,14 +371,14 @@ fun MiniPlayerWindowView(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                AppTooltip("Shuffle") {
+                AppTooltip("Aleatorio") {
                     IconButton(
                         onClick = { viewModel.toggleShuffle() },
                         modifier = Modifier.size(34.dp)
                     ) {
                         Icon(
                             painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                            contentDescription = "Shuffle",
+                            contentDescription = "Aleatorio",
                             tint = if (playerInfo.isShuffleEnabled) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.6f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -392,7 +392,7 @@ fun MiniPlayerWindowView(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    AppTooltip("Previous", modifier = Modifier.weight(1f)) {
+                    AppTooltip("Anterior", modifier = Modifier.weight(1f)) {
                         Surface(
                             onClick = { viewModel.playPrevious() },
                             shape = RoundedCornerShape(12.dp),
@@ -408,14 +408,14 @@ fun MiniPlayerWindowView(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_skip_previous),
-                                    contentDescription = "Previous",
+                                    contentDescription = "Anterior",
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
                         }
                     }
 
-                    AppTooltip(if (playerInfo.isPlaying) "Pause" else "Play", modifier = Modifier.weight(1.3f)) {
+                    AppTooltip(if (playerInfo.isPlaying) "Pausar" else "Reproducir", modifier = Modifier.weight(1.3f)) {
                         Surface(
                             onClick = { viewModel.togglePlayPause() },
                             shape = RoundedCornerShape(playPauseCorner),
@@ -438,7 +438,7 @@ fun MiniPlayerWindowView(
                                 } else {
                                     Icon(
                                         painter = painterResource(if (playerInfo.isPlaying) Res.drawable.ic_rounded_pause else Res.drawable.ic_rounded_play_arrow),
-                                        contentDescription = if (playerInfo.isPlaying) "Pause" else "Play",
+                                        contentDescription = if (playerInfo.isPlaying) "Pausar" else "Reproducir",
                                         modifier = Modifier.size(22.dp)
                                     )
                                 }
@@ -446,7 +446,7 @@ fun MiniPlayerWindowView(
                         }
                     }
 
-                    AppTooltip("Next", modifier = Modifier.weight(1f)) {
+                    AppTooltip("Siguiente", modifier = Modifier.weight(1f)) {
                         Surface(
                             onClick = { viewModel.playNext() },
                             shape = RoundedCornerShape(12.dp),
@@ -462,7 +462,7 @@ fun MiniPlayerWindowView(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_skip_next),
-                                    contentDescription = "Next",
+                                    contentDescription = "Siguiente",
                                     modifier = Modifier.size(20.dp)
                                 )
                             }
@@ -485,7 +485,7 @@ fun MiniPlayerWindowView(
                         val tint = if (playerInfo.repeatMode != 0) colors.primary else colors.onPrimaryContainer.copy(alpha = 0.6f)
                         Icon(
                             painter = painterResource(icon),
-                            contentDescription = "Repeat",
+                            contentDescription = "Repetir",
                             tint = tint,
                             modifier = Modifier.size(18.dp)
                         )

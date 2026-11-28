@@ -76,7 +76,7 @@ import com.kayoi.pixelplayerdesktop.ui.theme.ShapeCache
 
 private enum class MostListenedTab(val label: String, val icon: DrawableResource) {
     SONGS("Canciones", Res.drawable.ic_rounded_music_note),
-    ALBUMS("Álvaros", Res.drawable.ic_rounded_album),
+    ALBUMS("Álbumes", Res.drawable.ic_rounded_album),
     ARTISTS("Artistas", Res.drawable.ic_artist)
 }
 

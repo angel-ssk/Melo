@@ -424,7 +424,7 @@ fun ArtistDetailScreen(
                             ) {
                                 Icon(
                                     painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                                    contentDescription = "Shuffle",
+                                    contentDescription = "Aleatorio",
                                     modifier = Modifier.size(28.dp)
                                 )
                             }

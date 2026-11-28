@@ -186,7 +186,7 @@ fun PlaybackSpeedDialog(
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Reset")
+                                        Text("Restablecer")
                                     }
                                 }
                             }

@@ -77,7 +77,7 @@ class RestoreExecutor(
 
             val failedReason = e.message ?: "Unknown restore error"
             val failedSection = currentSection
-            val failedLabel = failedSection?.label ?: "Unknown"
+            val failedLabel = failedSection?.label ?: "Desconocido"
 
             if (rollbackSuccess) {
                 return@withContext RestoreResult.TotalFailure(

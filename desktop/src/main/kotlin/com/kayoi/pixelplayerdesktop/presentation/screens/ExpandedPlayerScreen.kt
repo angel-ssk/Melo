@@ -424,7 +424,7 @@ fun ExpandedPlayerScreen(
                         }
 
                         QueueToggleButton(
-                            visible = isCompactLayout,
+                            visible = true,
                             isQueueOpen = isQueueExpanded,
                             queueCount = queue.size,
                             onClick = { isQueueExpanded = !isQueueExpanded },
@@ -525,11 +525,62 @@ fun ExpandedPlayerScreen(
                                 )
                             }
 
+                        }
+
+                        if (isQueueExpanded && !isCompactLayout) {
+                            Surface(
+                                modifier = Modifier
+                                    .width(queueWidth)
+                                    .fillMaxHeight(),
+                                color = colors.surfaceContainerLow,
+                                shape = RoundedCornerShape(24.dp)
+                            ) {
+                                QueueSidePanel(
+                                    queue = queue,
+                                    currentSong = currentSong,
+                                    currentQueueIndex = currentQueueIndex,
+                                    isPlaying = playerInfo.isPlaying,
+                                    isShuffleOn = playerInfo.isShuffleEnabled,
+                                    repeatMode = playerInfo.repeatMode,
+                                    onSongClick = { _, index ->
+                                        viewModel.playSongAtIndex(index)
+                                    },
+                                    onToggleShuffle = {
+                                        viewModel.toggleShuffle()
+                                    },
+                                    onCycleRepeat = {
+                                        viewModel.cycleRepeatMode()
+                                    },
+                                    onClearQueue = {
+                                        viewModel.clearQueue()
+                                    },
+                                    onMoveItem = { from, to ->
+                                        viewModel.moveQueueItem(from, to)
+                                    },
+                                    onRemoveItem = { index ->
+                                        viewModel.removeFromQueue(index)
+                                    },
+                                    onPlayNext = { song ->
+                                        viewModel.playSongNext(song)
+                                    },
+                                    onAddToPlaylist = onAddToPlaylist,
+                                    onDelete = onDelete,
+                                    onEditMetadata = onEditMetadata,
+                                    onToggleFavorite = { song ->
+                                        viewModel.toggleFavorite(song)
+                                    },
+                                    favoriteSongIds = remember(favoriteSongs) { favoriteSongs.map { it.id }.toSet() },
+                                    itemContainerColor = colors.surfaceContainer,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+                            }
+                        } else {
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .weight(1f),
-                                color = colors.surfaceContainerLow,
+                                    .weight(1f)
+                                    .fillMaxHeight(),
+                                color = Color.Transparent,
                                 shape = RoundedCornerShape(24.dp)
                             ) {
                                 Column(modifier = Modifier.fillMaxSize()) {
@@ -554,7 +605,7 @@ fun ExpandedPlayerScreen(
                                                 modifier = Modifier.size(22.dp)
                                             )
                                             Text(
-                                                text = "Lyrics",
+                                                text = "Letras",
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontSize = 17.sp,
                                                     fontWeight = FontWeight.Bold
@@ -695,55 +746,6 @@ fun ExpandedPlayerScreen(
                                 }
                             }
                         }
-
-                        if (!isCompactLayout) {
-                            Surface(
-                                modifier = Modifier
-                                    .width(queueWidth)
-                                    .fillMaxHeight(),
-                                color = colors.surfaceContainerLow,
-                                shape = RoundedCornerShape(24.dp)
-                            ) {
-                                QueueSidePanel(
-                                    queue = queue,
-                                    currentSong = currentSong,
-                                    currentQueueIndex = currentQueueIndex,
-                                    isPlaying = playerInfo.isPlaying,
-                                    isShuffleOn = playerInfo.isShuffleEnabled,
-                                    repeatMode = playerInfo.repeatMode,
-                                    onSongClick = { _, index ->
-                                        viewModel.playSongAtIndex(index)
-                                    },
-                                    onToggleShuffle = {
-                                        viewModel.toggleShuffle()
-                                    },
-                                    onCycleRepeat = {
-                                        viewModel.cycleRepeatMode()
-                                    },
-                                    onClearQueue = {
-                                        viewModel.clearQueue()
-                                    },
-                                    onMoveItem = { from, to ->
-                                        viewModel.moveQueueItem(from, to)
-                                    },
-                                    onRemoveItem = { index ->
-                                        viewModel.removeFromQueue(index)
-                                    },
-                                    onPlayNext = { song ->
-                                        viewModel.playSongNext(song)
-                                    },
-                                    onAddToPlaylist = onAddToPlaylist,
-                                    onDelete = onDelete,
-                                    onEditMetadata = onEditMetadata,
-                                    onToggleFavorite = { song ->
-                                        viewModel.toggleFavorite(song)
-                                    },
-                                    favoriteSongIds = remember(favoriteSongs) { favoriteSongs.map { it.id }.toSet() },
-                                    itemContainerColor = colors.surfaceContainer,
-                                    modifier = Modifier.fillMaxSize()
-                                )
-                            }
-                        }
                     }
 
                     androidx.compose.animation.AnimatedVisibility(
@@ -873,7 +875,7 @@ fun ExpandedPlayerScreen(
                             lyricsStatusMessage = "Lyrics reset to default"
                         }
                     ) {
-                        Text("Reset", color = colors.error)
+                        Text("Restablecer", color = colors.error)
                     }
                 },
                 dismissButton = {

@@ -393,7 +393,7 @@ private fun RecentlyPlayedActions(
             )
             Spacer(Modifier.width(if (isVeryCompact) 4.dp else 8.dp))
             Text(
-                text = "Shuffle",
+                text = "Aleatorio",
                 style = if (isVeryCompact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )

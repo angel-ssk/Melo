@@ -885,7 +885,7 @@ private fun ManagePresetsDialog(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Done")
+                Text("Listo")
             }
         }
     )

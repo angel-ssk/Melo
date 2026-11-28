@@ -118,7 +118,7 @@ class LinuxMprisMediaSessionController(
             this.isShuffle = shuffle
             mapOf(
                 "LoopStatus" to Variant(loopStatus),
-                "Shuffle" to Variant(shuffle)
+                "Aleatorio" to Variant(shuffle)
             )
         }
         emitPropertiesChanged(INTERFACE_PLAYER, changed)
@@ -155,7 +155,7 @@ class LinuxMprisMediaSessionController(
 
     private fun toMprisPlaybackStatus(status: MediaPlaybackStatus): String {
         return when (status) {
-            MediaPlaybackStatus.PLAYING -> "Playing"
+            MediaPlaybackStatus.PLAYING -> "Reproduciendo"
             MediaPlaybackStatus.PAUSED -> "Paused"
             MediaPlaybackStatus.STOPPED -> "Stopped"
         }
@@ -273,7 +273,7 @@ class LinuxMprisMediaSessionController(
                         val newLoop = value as? String ?: return
                         synchronized(stateLock) { loopStatus = newLoop }
                     }
-                    "Shuffle" -> {
+                    "Aleatorio" -> {
                         val newShuffle = value as? Boolean ?: return
                         synchronized(stateLock) { isShuffle = newShuffle }
                     }
@@ -303,7 +303,7 @@ class LinuxMprisMediaSessionController(
                         "PlaybackStatus" to Variant(toMprisPlaybackStatus(currentPlaybackStatus)),
                         "LoopStatus" to Variant(loopStatus),
                         "Rate" to Variant(1.0),
-                        "Shuffle" to Variant(isShuffle),
+                        "Aleatorio" to Variant(isShuffle),
                         "Metadata" to Variant(buildMetadataMap(currentMetadata), "a{sv}"),
                         "Volume" to Variant(currentVolume),
                         "Position" to Variant(currentPositionMs * 1000L),

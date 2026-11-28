@@ -681,7 +681,7 @@ fun MainAppScaffold(
                             .fillMaxWidth()
                             .height(56.dp),
                         message = playbackErrorMessage ?: "",
-                        actionLabel = "Retry",
+                        actionLabel = "Reintentar",
                         onUndo = {
                             playbackErrorMessage = null
                             viewModel.togglePlayPause()
@@ -744,7 +744,7 @@ fun MainAppScaffold(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(56.dp),
-                            message = "Playlist dismissed",
+                            message = "Playlist descartada",
                             onUndo = {
                                 showDismissUndoBar = false
                                 viewModel.undoStopPlayback()

@@ -153,7 +153,7 @@ fun RecentlyAddedScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No songs found",
+                            text = "No se encontraron canciones",
                             style = MaterialTheme.typography.bodyLarge,
                             color = colors.onSurfaceVariant
                         )
@@ -233,7 +233,7 @@ private fun RecentlyAddedActions(
             )
             Spacer(Modifier.width(if (isVeryCompact) 4.dp else 8.dp))
             Text(
-                text = "Shuffle",
+                text = "Aleatorio",
                 style = if (isVeryCompact) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )

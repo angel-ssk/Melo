@@ -521,7 +521,7 @@ fun SettingsCategoryDetail(
                                         contentColor = colors.onError
                                     )
                                 ) {
-                                    Text("Reset")
+                                    Text("Restablecer")
                                 }
                             },
                             dismissButton = {

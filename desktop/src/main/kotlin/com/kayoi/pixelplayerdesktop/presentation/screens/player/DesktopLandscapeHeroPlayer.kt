@@ -653,7 +653,7 @@ fun PlaybackControlsRow(
             ) {
                 Icon(
                     painter = painterResource(Res.drawable.ic_rounded_shuffle),
-                    contentDescription = "Shuffle",
+                    contentDescription = "Aleatorio",
                     tint = if (isShuffle) MornyePlayIconColor else colors.onSurface,
                     modifier = Modifier.size(if (shuffleRepeatSize < 40.dp) 18.dp else 20.dp)
                 )
@@ -667,7 +667,7 @@ fun PlaybackControlsRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AppTooltip("Previous", modifier = Modifier.weight(prevWeight).fillMaxHeight()) {
+            AppTooltip("Anterior", modifier = Modifier.weight(prevWeight).fillMaxHeight()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -689,7 +689,7 @@ fun PlaybackControlsRow(
                 }
             }
 
-            AppTooltip(if (isBuffering) "Buffering..." else if (isPlaying) "Pause" else "Play", modifier = Modifier.weight(playWeight * 1.35f).fillMaxHeight()) {
+            AppTooltip(if (isBuffering) "Buffering..." else if (isPlaying) "Pausar" else "Reproducir", modifier = Modifier.weight(playWeight * 1.35f).fillMaxHeight()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -711,7 +711,7 @@ fun PlaybackControlsRow(
                     } else {
                         Icon(
                             painter = painterResource(if (isPlaying) Res.drawable.ic_rounded_pause else Res.drawable.ic_rounded_play_arrow),
-                            contentDescription = if (isPlaying) "Pause" else "Play",
+                            contentDescription = if (isPlaying) "Pausar" else "Reproducir",
                             tint = MornyePlayIconColor,
                             modifier = Modifier.size(if (buttonHeight < 50.dp) 28.dp else 34.dp)
                         )
@@ -719,7 +719,7 @@ fun PlaybackControlsRow(
                 }
             }
 
-            AppTooltip("Next", modifier = Modifier.weight(nextWeight).fillMaxHeight()) {
+            AppTooltip("Siguiente", modifier = Modifier.weight(nextWeight).fillMaxHeight()) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -759,7 +759,7 @@ fun PlaybackControlsRow(
             ) {
                 Icon(
                     painter = painterResource(repIcon),
-                    contentDescription = "Repeat",
+                    contentDescription = "Repetir",
                     tint = if (repeatMode > 0) MornyePlayIconColor else colors.onSurface,
                     modifier = Modifier.size(if (shuffleRepeatSize < 40.dp) 18.dp else 20.dp)
                 )

@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun DismissUndoBar(
     modifier: Modifier = Modifier,
-    message: String = "Playlist dismissed",
+    message: String = "Playlist descartada",
     actionLabel: String = "Undo",
     onUndo: () -> Unit,
     onClose: () -> Unit,

@@ -441,7 +441,7 @@ fun SleepTimerDialog(
                             contentColor = colors.onPrimary
                         )
                     ) {
-                        Text("Done")
+                        Text("Listo")
                     }
                 }
             }

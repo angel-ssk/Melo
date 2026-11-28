@@ -768,7 +768,7 @@ private fun PlaylistHeaderActions(
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Play", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text("Reproducir", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
 
                 FilledTonalButton(
@@ -793,7 +793,7 @@ private fun PlaylistHeaderActions(
                         modifier = Modifier.size(19.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Shuffle", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Text("Aleatorio", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 }
             }
         }
@@ -882,7 +882,7 @@ private fun PlaylistHeaderActions(
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(5.dp))
-                Text("Edit", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                Text("Editar", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             }
 
             Box {
@@ -897,7 +897,7 @@ private fun PlaylistHeaderActions(
                 ) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_rounded_more_vert),
-                        contentDescription = "Options",
+                        contentDescription = "Opciones",
                         modifier = Modifier.size(18.dp)
                     )
                 }

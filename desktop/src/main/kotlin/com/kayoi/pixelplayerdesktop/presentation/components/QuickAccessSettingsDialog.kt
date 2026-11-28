@@ -315,7 +315,7 @@ fun QuickAccessSettingsDialog(
                         },
                         shape = RoundedCornerShape(12.dp)
                     ) {
-                        Text("Done", fontWeight = FontWeight.Bold)
+                        Text("Listo", fontWeight = FontWeight.Bold)
                     }
                 }
             }

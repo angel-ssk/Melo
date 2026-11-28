@@ -12,7 +12,7 @@ import org.freedesktop.dbus.messages.DBusSignal
     DBusProperty(name = "PlaybackStatus", type = String::class, access = DBusProperty.Access.READ),
     DBusProperty(name = "LoopStatus", type = String::class, access = DBusProperty.Access.READ_WRITE),
     DBusProperty(name = "Rate", type = Double::class, access = DBusProperty.Access.READ_WRITE),
-    DBusProperty(name = "Shuffle", type = Boolean::class, access = DBusProperty.Access.READ_WRITE),
+    DBusProperty(name = "Aleatorio", type = Boolean::class, access = DBusProperty.Access.READ_WRITE),
     DBusProperty(name = "Metadata", type = Map::class, access = DBusProperty.Access.READ),
     DBusProperty(name = "Volume", type = Double::class, access = DBusProperty.Access.READ_WRITE),
     DBusProperty(name = "Position", type = Long::class, access = DBusProperty.Access.READ),

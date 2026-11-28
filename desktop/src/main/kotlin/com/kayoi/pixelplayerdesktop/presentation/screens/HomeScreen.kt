@@ -157,13 +157,13 @@ fun HomeScreen(
                             ) {
                                 Column(modifier = Modifier.wrapContentWidth()) {
                                     Text(
-                                        text = "Your\nMix",
+                                        text = "Tu\nMix",
                                         style = compactTitleStyle,
                                         color = colors.onSurface,
                                         modifier = Modifier.padding(bottom = 4.dp)
                                     )
                                     Text(
-                                        text = "Today's Mix for you",
+                                        text = "La mezcla de hoy para ti",
                                         style = MaterialTheme.typography.bodyMedium,
                                         fontWeight = FontWeight.Medium,
                                         color = colors.onSurface.copy(alpha = 0.7f),
@@ -234,13 +234,13 @@ fun HomeScreen(
                             ) {
                                 Column(modifier = Modifier.wrapContentWidth()) {
                                     Text(
-                                        text = "Your\nMix",
+                                        text = "Tu\nMix",
                                         style = standardTitleStyle,
                                         color = colors.onSurface,
                                         modifier = Modifier.padding(bottom = 8.dp)
                                     )
                                     Text(
-                                        text = "Today's Mix for you",
+                                        text = "La mezcla de hoy para ti",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Medium,
                                         color = colors.onSurface.copy(alpha = 0.7f),
@@ -422,7 +422,7 @@ private fun HomeEmptyState(
                                     color = colors.onSurface
                                 )
                                 Text(
-                                    text = "Your music library is currently empty. Add your music folders or trigger a scan to start listening with personalized mixes, dynamic themes, and lyrics.",
+                                    text = "Tu biblioteca está vacía. Añade tus carpetas de música o inicia un escaneo para disfrutar de mezclas, temas dinámicos y letras.",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = colors.onSurfaceVariant.copy(alpha = 0.85f),
                                     lineHeight = 22.sp
@@ -498,7 +498,7 @@ private fun HomeEmptyState(
                                         color = colors.onSurface
                                     )
                                     Text(
-                                        text = "Your music library is currently empty. Add your music folders or trigger a scan to start listening with personalized mixes, dynamic colors, and synced lyrics.",
+                                        text = "Tu biblioteca está vacía. Añade tus carpetas de música o inicia un escaneo para disfrutar de mezclas, colores dinámicos y letras sincronizadas.",
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = colors.onSurfaceVariant.copy(alpha = 0.85f),
                                         lineHeight = 24.sp
@@ -538,7 +538,7 @@ private fun HomeEmptyState(
                                             modifier = Modifier.size(18.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Scan Library", fontWeight = FontWeight.SemiBold)
+                                        Text("Escanear biblioteca", fontWeight = FontWeight.SemiBold)
                                     }
                                 }
                             }

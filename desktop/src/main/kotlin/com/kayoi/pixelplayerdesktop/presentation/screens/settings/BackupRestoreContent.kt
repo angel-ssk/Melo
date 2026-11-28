@@ -710,7 +710,7 @@ private fun BackupSectionSelectionDialog(
                 onClick = { onConfirm(currentSelection) },
                 enabled = currentSelection.isNotEmpty()
             ) {
-                Text("Confirm")
+                Text("Confirmar")
             }
         },
         dismissButton = {
@@ -786,7 +786,7 @@ private fun RestorePlanDialog(
                 ) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text("Created: $formattedDate", style = MaterialTheme.typography.bodySmall)
-                        Text("App Version: ${plan.manifest.appVersion.ifBlank { "Unknown" }} (Schema v${plan.manifest.schemaVersion})", style = MaterialTheme.typography.bodySmall)
+                        Text("App Version: ${plan.manifest.appVersion.ifBlank { "Desconocido" }} (Schema v${plan.manifest.schemaVersion})", style = MaterialTheme.typography.bodySmall)
                         if (plan.manifest.deviceInfo.manufacturer.isNotBlank()) {
                             Text("Source Device: ${plan.manifest.deviceInfo.manufacturer} ${plan.manifest.deviceInfo.model}", style = MaterialTheme.typography.bodySmall)
                         }
