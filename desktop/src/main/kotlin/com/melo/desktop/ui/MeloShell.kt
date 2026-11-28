@@ -16,13 +16,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.melo.desktop.audio.AudioEngineFactory
 import com.melo.desktop.audio.CrossfadeMixer
-import com.melo.desktop.audio.SilentAudioEngine
 import com.melo.desktop.audio.TransitionMode
 import com.melo.desktop.audio.TransitionSettings
 import com.melo.desktop.data.SettingsStore
 import com.melo.desktop.data.Song
 import com.melo.desktop.library.LibraryScanner
+import com.melo.desktop.lyrics.LrcReader
 import com.melo.desktop.ui.components.CollapsibleSidebar
 import com.melo.desktop.ui.components.MeloIconName
 import com.melo.desktop.ui.components.SidebarItem
@@ -57,8 +58,13 @@ fun MeloShell(settingsStore: SettingsStore) {
     var songs by remember { mutableStateOf<List<Song>>(emptyList()) }
     var currentSong by remember { mutableStateOf<Song?>(null) }
 
-    val mixer = remember { CrossfadeMixer(SilentAudioEngine(), SilentAudioEngine()) }
+    val mixer = remember {
+        val (a, b) = AudioEngineFactory.createPair()
+        CrossfadeMixer(a, b)
+    }
     val isPlaying by mixer.current.isPlaying.collectAsState()
+    val positionMs by mixer.current.positionMs.collectAsState()
+    val lyrics = remember(currentSong?.path) { LrcReader.read(currentSong?.path ?: "") }
     val scope = rememberCoroutineScope()
     val scanner = remember { LibraryScanner() }
 
@@ -123,6 +129,8 @@ fun MeloShell(settingsStore: SettingsStore) {
                             song = currentSong,
                             isPlaying = isPlaying,
                             settings = settings,
+                            lyrics = lyrics,
+                            positionMs = positionMs,
                             onPlayPause = {
                                 if (isPlaying) mixer.pause() else mixer.play()
                             },

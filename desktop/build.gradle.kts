@@ -1,3 +1,6 @@
+import java.net.URI
+import java.util.zip.ZipInputStream
+
 plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
@@ -15,6 +18,41 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
+
+    // Audio tags + native mpv backend (same approach used upstream, written here from scratch)
+    implementation("net.jthink:jaudiotagger:3.0.1")
+    implementation("net.java.dev.jna:jna:5.16.0")
+}
+
+// Official libmpv (LGPL) is downloaded on demand so no 126 MB binary lives in Git.
+val mpvDir = layout.buildDirectory.dir("native/mpv")
+val mpvDll = mpvDir.map { it.file("libmpv-2.dll") }
+
+val downloadMpv by tasks.registering {
+    outputs.file(mpvDll)
+    doLast {
+        val dll = mpvDll.get().asFile
+        if (dll.exists()) return@doLast
+        dll.parentFile.mkdirs()
+        val zip = File(layout.buildDirectory.get().asFile, "tmp/mpv-lgpl.zip")
+        zip.parentFile.mkdirs()
+        val url = "https://github.com/mpv-player/mpv/releases/download/v0.42.0/" +
+            "libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip"
+        URI(url).toURL().openStream().use { input ->
+            zip.outputStream().use { output -> input.copyTo(output) }
+        }
+        ZipInputStream(zip.inputStream()).use { zis ->
+            var entry = zis.nextEntry
+            while (entry != null) {
+                if (entry.name == "libmpv-2.dll") {
+                    dll.outputStream().use { output -> zis.copyTo(output) }
+                    break
+                }
+                entry = zis.nextEntry
+            }
+        }
+        check(dll.exists()) { "No se pudo extraer libmpv-2.dll del release oficial" }
+    }
 }
 
 compose.desktop {
@@ -33,6 +71,13 @@ compose.desktop {
             vendor = "Angel"
             licenseFile.set(project.file("src/main/composeResources/font/OFL_Nunito.txt"))
         }
+    }
+}
+
+tasks.matching { it.name == "run" }.configureEach {
+    dependsOn(downloadMpv)
+    if (this is org.gradle.api.tasks.JavaExec) {
+        systemProperty("jna.library.path", mpvDir.get().asFile.absolutePath)
     }
 }
 

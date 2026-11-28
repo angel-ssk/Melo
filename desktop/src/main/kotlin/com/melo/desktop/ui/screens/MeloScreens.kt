@@ -15,6 +15,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.melo.desktop.audio.TransitionSettings
 import com.melo.desktop.data.MeloSettingsData
 import com.melo.desktop.data.Song
+import com.melo.desktop.lyrics.LyricLine
+import com.melo.desktop.lyrics.LrcReader
 import com.melo.desktop.ui.components.MeloIcon
 import com.melo.desktop.ui.components.MeloIconName
 import com.melo.desktop.ui.theme.SquircleShape
@@ -80,6 +87,8 @@ fun PlayerScreen(
     song: Song?,
     isPlaying: Boolean,
     settings: MeloSettingsData,
+    lyrics: List<LyricLine>,
+    positionMs: Long,
     onPlayPause: () -> Unit,
     onToggleCrossfade: () -> Unit
 ) {
@@ -89,7 +98,18 @@ fun PlayerScreen(
         if (song != null) {
             Text(song.title, style = MaterialTheme.typography.displaySmall)
             Text(song.artist, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(16.dp))
+            val idx = LrcReader.activeIndex(lyrics, positionMs)
+            if (idx >= 0) {
+                Text(
+                    lyrics[idx].text,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            } else if (settings.showLyrics) {
+                Text("♪", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(20.dp))
             Button(onClick = onPlayPause) {
                 MeloIcon(if (isPlaying) MeloIconName.Pause else MeloIconName.Play)
                 Spacer(Modifier.width(8.dp))
@@ -136,6 +156,31 @@ fun SettingsScreen(settings: MeloSettingsData, onUpdate: (MeloSettingsData) -> U
         }
         Spacer(Modifier.height(12.dp))
         Text("Duración: ${settings.crossfadeDurationMs} ms", style = MaterialTheme.typography.bodyMedium)
+
+        Spacer(Modifier.height(28.dp))
+        Text("Carpetas de biblioteca", style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.height(10.dp))
+        var folderPath by remember { mutableStateOf("") }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextField(
+                value = folderPath,
+                onValueChange = { folderPath = it },
+                modifier = Modifier.weight(1f),
+                singleLine = true,
+                placeholder = { Text("Ruta a tu música") }
+            )
+            Spacer(Modifier.width(10.dp))
+            Button(onClick = {
+                if (folderPath.isNotBlank()) {
+                    val path = folderPath.trim()
+                    onUpdate(settings.copy(libraryFolders = (settings.libraryFolders + path).distinct()))
+                    folderPath = ""
+                }
+            }) { Text("Añadir") }
+        }
+        settings.libraryFolders.forEach { folder ->
+            Text(folder, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

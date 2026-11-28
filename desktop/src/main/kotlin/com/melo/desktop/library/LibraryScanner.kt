@@ -2,6 +2,8 @@ package com.melo.desktop.library
 
 import com.melo.desktop.data.Song
 import kotlinx.coroutines.Dispatchers
+import org.jaudiotagger.audio.AudioFileIO
+import org.jaudiotagger.tag.FieldKey
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -24,12 +26,27 @@ class LibraryScanner {
             .map { file ->
                 val base = file.nameWithoutExtension
                 val parts = base.split(" - ", limit = 2)
+                var title = parts.getOrNull(1) ?: parts.getOrNull(0) ?: base
+                var artist = parts.getOrNull(0)?.takeIf { parts.size > 1 } ?: "Artista desconocido"
+                var album = file.parentFile?.name ?: "Álbum desconocido"
+                var durationMs = 0L
+                try {
+                    val audio = AudioFileIO.read(file)
+                    val tag = audio.tag
+                    title = tag?.getFirst(FieldKey.TITLE)?.takeIf { it.isNotBlank() } ?: title
+                    artist = tag?.getFirst(FieldKey.ARTIST)?.takeIf { it.isNotBlank() } ?: artist
+                    album = tag?.getFirst(FieldKey.ALBUM)?.takeIf { it.isNotBlank() } ?: album
+                    durationMs = audio.audioHeader?.trackLength?.times(1000L) ?: 0L
+                } catch (_: Exception) {
+                    // Keep filename-derived metadata for malformed/unsupported files.
+                }
                 Song(
                     id = file.canonicalPath.hashCode().toString(),
                     path = file.absolutePath,
-                    title = parts.getOrNull(1) ?: parts.getOrNull(0) ?: base,
-                    artist = parts.getOrNull(0)?.takeIf { parts.size > 1 } ?: "Artista desconocido",
-                    album = file.parentFile?.name ?: "Álbum desconocido",
+                    title = title,
+                    artist = artist,
+                    album = album,
+                    durationMs = durationMs,
                     artworkPath = File(file.parentFile, "cover.jpg")
                         .takeIf { it.exists() }?.absolutePath
                 )
