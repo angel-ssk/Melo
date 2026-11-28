@@ -23,7 +23,8 @@ El módulo es un *included build* independiente: sus versiones de Kotlin/Compose
 
 - **Nunito como tipografía principal** (variable, todos los pesos).
 - Tema Melo: paleta morada del logo, claro/oscuro, squircle, cookie de 9 piezas, pentágono y wave.
-- **Sidebar colapsable** a solo iconos (botón chevron), sin dock flotante.
+- **Sidebar colapsable** a solo iconos (botón chevron), sin dock flotante, con secciones LIBRERÍA y ACCESO RÁPIDO.
+- **Tamaño de interfaz ajustable**: Compacto (0,85) / Normal (1) / Grande (1,15) en Ajustes; se aplica por `LocalDensity`.
 - **Crossfade A/B** con curvas equal-power y límite de 500–1200 ms en saltos manuales (mismo contrato que Android).
 - Configuración JSON: crossfade, duración, salto con crossfade, Modo básico y tema.
 - Escáner local de biblioteca (extensiones de Melo) y reproducción de demostración silenciosa.
