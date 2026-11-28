@@ -583,10 +583,24 @@ fun UniversalSearchScreen(
 
                         if (searchHistory.isEmpty()) {
                             item(key = "empty_prompt") {
-                                val cookieShape = rememberExpressiveShape("COOKIE_12")
+                                val cookieShape = rememberExpressiveShape("COOKIE_9")
                                 val smallCookieShape = rememberExpressiveShape("COOKIE_6")
                                 val containerColor = MaterialTheme.colorScheme.secondaryContainer
                                 val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+
+                                // Only the nine-piece Material shape rotates slowly clockwise;
+                                // the magnifying glass icon stays perfectly still.
+                                val cookieRotation by rememberInfiniteTransition(label = "searchCookie")
+                                    .animateFloat(
+                                        initialValue = 0f,
+                                        targetValue = if (com.melo.player.MeloApplication.isLowRam ||
+                                            !com.melo.player.MeloApplication.isForeground) 0f else 360f,
+                                        animationSpec = infiniteRepeatable(
+                                            animation = tween(14000, easing = LinearEasing),
+                                            repeatMode = RepeatMode.Restart
+                                        ),
+                                        label = "searchCookieRotation"
+                                    )
 
                                 Column(
                                     modifier = Modifier
@@ -634,20 +648,25 @@ fun UniversalSearchScreen(
                                                 )
                                             }
                                         }
-                                        Surface(
-                                            shape = cookieShape,
-                                            color = containerColor,
-                                            shadowElevation = 6.dp,
-                                            modifier = Modifier.size(96.dp)
+                                        // Rotating shape only — no children, so the icon cannot spin.
+                                        Box(
+                                            modifier = Modifier
+                                                .size(96.dp)
+                                                .clip(cookieShape)
+                                                .background(containerColor)
+                                                .graphicsLayer { rotationZ = cookieRotation }
+                                        )
+                                        // Static magnifier layered above the spinning shape.
+                                        Box(
+                                            modifier = Modifier.size(96.dp),
+                                            contentAlignment = Alignment.Center
                                         ) {
-                                            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                                                Icon(
-                                                    imageVector = MeloIcons.Search,
-                                                    contentDescription = null,
-                                                    tint = contentColor,
-                                                    modifier = Modifier.size(44.dp)
-                                                )
-                                            }
+                                            Icon(
+                                                imageVector = MeloIcons.Search,
+                                                contentDescription = null,
+                                                tint = contentColor,
+                                                modifier = Modifier.size(44.dp)
+                                            )
                                         }
                                     }
 
