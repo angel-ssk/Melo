@@ -1,0 +1,348 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: "Release type"
+        required: true
+        default: "alpha"
+        type: choice
+        options:
+          - alpha
+          - stable
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-linux:
+    name: Build Linux Packages
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      is_prerelease: ${{ steps.meta.outputs.is_prerelease }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute version and metadata
+        id: meta
+        run: |
+          BASE_VERSION="$(grep '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)"
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            TAG_NAME="${{ github.ref_name }}"
+            VER_NAME="${TAG_NAME#v}"
+            if [[ "$VER_NAME" == *-* ]]; then
+              IS_PRERELEASE="true"
+            else
+              IS_PRERELEASE="false"
+            fi
+          elif [[ "${{ inputs.release_type }}" == "stable" ]]; then
+            VER_NAME="$BASE_VERSION"
+            TAG_NAME="v$VER_NAME"
+            IS_PRERELEASE="false"
+          else
+            VER_NAME="${BASE_VERSION}-alpha.${{ github.run_number }}"
+            TAG_NAME="v$VER_NAME"
+            IS_PRERELEASE="true"
+          fi
+
+          echo "version=$VER_NAME" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG_NAME" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+
+      - name: Install libmpv dependencies & RPM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmpv-dev mpv rpm
+
+      - name: Build Linux Distribution
+        run: ./gradlew packageDeb packageRpm createDistributable "-PAPP_VERSION_NAME=${{ steps.meta.outputs.version }}" --no-daemon
+
+      - name: Archive Portable Linux Binary
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          APP_DIR=$(ls build/compose/binaries/main/app | head -n 1)
+          tar -czf "build/compose/binaries/main/PixelPlayer-v${VERSION}-linux-x64-portable.tar.gz" -C build/compose/binaries/main/app "$APP_DIR"
+
+      - name: Stage Linux Artifacts
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          mkdir -p dist-linux
+          DEB_FILE=$(find build/compose/binaries/main/deb -type f -name "*.deb" | head -n 1)
+          RPM_FILE=$(find build/compose/binaries/main/rpm -type f -name "*.rpm" | head -n 1)
+          PORTABLE_FILE="build/compose/binaries/main/PixelPlayer-v${VERSION}-linux-x64-portable.tar.gz"
+          cp "$DEB_FILE" "dist-linux/PixelPlayer-v${VERSION}-linux-amd64.deb"
+          cp "$RPM_FILE" "dist-linux/PixelPlayer-v${VERSION}-linux-x86_64.rpm"
+          cp "$PORTABLE_FILE" "dist-linux/"
+
+      - name: Upload Linux Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-dist
+          path: dist-linux/*
+          retention-days: 1
+
+  build-windows:
+    name: Build Windows Packages
+    runs-on: windows-latest
+    needs: build-linux
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+
+      - name: Build Windows Distribution
+        run: .\gradlew.bat packageExe createDistributable "-PAPP_VERSION_NAME=${{ needs.build-linux.outputs.version }}" --no-daemon
+
+      - name: Archive Portable Windows Binary
+        shell: pwsh
+        run: |
+          $version = "${{ needs.build-linux.outputs.version }}"
+          $appDir = (Get-ChildItem -Directory "build\compose\binaries\main\app" | Select-Object -First 1).FullName
+          Compress-Archive -Path "$appDir\*" -DestinationPath "build\compose\binaries\main\PixelPlayer-v$version-windows-x64-portable.zip"
+
+      - name: Stage Windows Artifacts
+        shell: pwsh
+        run: |
+          $version = "${{ needs.build-linux.outputs.version }}"
+          New-Item -ItemType Directory -Force -Path "dist-windows"
+          $exeFile = (Get-ChildItem -File "build\compose\binaries\main\exe\*.exe" | Select-Object -First 1).FullName
+          Copy-Item $exeFile "dist-windows\PixelPlayer-v$version-windows-x64-setup.exe"
+          Copy-Item "build\compose\binaries\main\PixelPlayer-v$version-windows-x64-portable.zip" "dist-windows\"
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-dist
+          path: dist-windows/*
+          retention-days: 1
+
+  build-macos:
+    name: Build macOS Packages
+    runs-on: macos-latest
+    needs: build-linux
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+
+      - name: Install libmpv dependencies
+        run: brew install mpv dylibbundler
+
+      - name: Build macOS Distribution
+        run: ./gradlew packageDmg createDistributable "-PAPP_VERSION_NAME=${{ needs.build-linux.outputs.version }}" --no-daemon --stacktrace
+
+      - name: Dump jpackage logs on failure
+        if: failure()
+        run: |
+          for f in $(find build/compose/logs -type f 2>/dev/null); do
+            echo "==================== $f ===================="
+            cat "$f"
+          done
+
+      - name: Stamp DMG Volume Icon
+        run: |
+          ICON_SRC="src/main/resources/icons/icon.icns"
+          for dmg in $(find build/compose/binaries/main -name "*.dmg"); do
+            echo "Stamping volume icon on $dmg..."
+            rw_dmg="${dmg%.dmg}-rw.dmg"
+            hdiutil convert "$dmg" -format UDRW -o "$rw_dmg"
+            mount_point=$(mktemp -d /tmp/dmg_mount.XXXXXX)
+            hdiutil attach "$rw_dmg" -mountpoint "$mount_point" -nobrowse -noverify -readwrite
+            sudo cp "$ICON_SRC" "$mount_point/.VolumeIcon.icns"
+            sudo SetFile -a C "$mount_point"
+            sudo SetFile -a V "$mount_point/.VolumeIcon.icns"
+            hdiutil detach "$mount_point" -force
+            hdiutil convert "$rw_dmg" -format UDZO -imagekey zlib-level=9 -o "$dmg" -ov
+            rm -f "$rw_dmg"
+            rmdir "$mount_point" 2>/dev/null || true
+            echo "Successfully stamped volume icon on $dmg"
+          done
+
+      - name: Archive Portable macOS Binary
+        run: |
+          VERSION="${{ needs.build-linux.outputs.version }}"
+          APP_NAME=$(ls build/compose/binaries/main/app | grep '\.app$' | head -n 1)
+          tar -czf "build/compose/binaries/main/PixelPlayer-v${VERSION}-macos-arm64-portable.tar.gz" -C build/compose/binaries/main/app "$APP_NAME"
+
+      - name: Stage macOS Artifacts
+        run: |
+          VERSION="${{ needs.build-linux.outputs.version }}"
+          mkdir -p dist-macos
+          DMG_FILE=$(find build/compose/binaries/main -type f -name "*.dmg" | head -n 1)
+          cp "$DMG_FILE" "dist-macos/PixelPlayer-v${VERSION}-macos-arm64.dmg"
+          cp "build/compose/binaries/main/PixelPlayer-v${VERSION}-macos-arm64-portable.tar.gz" dist-macos/
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-dist
+          path: dist-macos/*
+          retention-days: 1
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-linux, build-windows, build-macos]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate Release Notes
+        env:
+          RELEASE_TAG: ${{ needs.build-linux.outputs.tag }}
+        run: |
+          python3 - << 'EOF'
+          import subprocess, os
+
+          prev_tag = ""
+          try:
+              tags = subprocess.check_output(["git", "tag", "--sort=-creatordate"]).decode("utf-8").strip().splitlines()
+              current_tag = os.environ.get("RELEASE_TAG", "")
+              for t in tags:
+                  if t != current_tag:
+                      prev_tag = t
+                      break
+          except Exception:
+              pass
+
+          cmd = ["git", "log"]
+          if prev_tag:
+              cmd.append(f"{prev_tag}..HEAD")
+          cmd.append("--pretty=format:%h|%s")
+
+          try:
+              out = subprocess.check_output(cmd).decode("utf-8")
+          except Exception:
+              out = ""
+
+          features, fixes, all_commits = [], [], []
+          repo_url = os.environ.get("GITHUB_SERVER_URL", "https://github.com") + "/" + os.environ.get("GITHUB_REPOSITORY", "adlifarizi/PixelPlayerDesktop")
+
+          def clean_title(text):
+              if ":" in text:
+                  text = text.split(":", 1)[1].strip()
+              return text[0].upper() + text[1:] if text else text
+
+          for line in out.strip().split("\n"):
+              if not line: continue
+              parts = line.split("|", 1)
+              if len(parts) != 2: continue
+              h, s = parts[0].strip(), parts[1].strip()
+              link = f"[{h}]({repo_url}/commit/{h})"
+              all_commits.append(f"- {s} ({link})")
+
+              lower = s.lower()
+              if lower.startswith("feat"):
+                  features.append(f"- {clean_title(s)}")
+              elif lower.startswith("fix") or lower.startswith("perf"):
+                  fixes.append(f"- {clean_title(s)}")
+
+          body_parts = []
+          user_notes = []
+          if features:
+              user_notes.append("### What's New\n" + "\n".join(features))
+          if fixes:
+              user_notes.append("### Fixes\n" + "\n".join(fixes))
+          if not user_notes:
+              user_notes.append("### What's New\n- Performance improvements and bug fixes")
+
+          body_parts.append("\n\n".join(user_notes))
+          body_parts.append("---")
+
+          tech_section = [
+              "### Detailed Changelog",
+              "<details>",
+              "<summary>Click to view all commits</summary>\n",
+              "\n".join(all_commits) if all_commits else "- No commit history",
+              "\n</details>"
+          ]
+          current_tag = os.environ.get("RELEASE_TAG", "")
+          if prev_tag and current_tag:
+              tech_section.append(f"\n**Full Changelog**: {repo_url}/compare/{prev_tag}...{current_tag}")
+
+          body_parts.append("\n".join(tech_section))
+
+          full_body = "\n\n".join(body_parts) + "\n"
+          with open("release-notes.md", "w") as f:
+              f.write(full_body)
+          EOF
+
+      - name: Download Linux Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-dist
+          path: release-assets
+
+      - name: Download Windows Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-dist
+          path: release-assets
+
+      - name: Download macOS Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-dist
+          path: release-assets
+
+      - name: Display Release Files
+        run: ls -la release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.build-linux.outputs.tag }}
+          name: "PixelPlayer Desktop v${{ needs.build-linux.outputs.version }}"
+          body_path: release-notes.md
+          prerelease: ${{ needs.build-linux.outputs.is_prerelease == 'true' }}
+          draft: true
+          generate_release_notes: false
+          files: release-assets/*
