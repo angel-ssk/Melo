@@ -86,14 +86,14 @@ private val EXTENSION_CODECS = listOf(
         requiredExtensionId = "ffmpeg",
         extensionName = "FFmpeg Extension",
         category = "Dolby & Atmos",
-        description = "Enhanced AC-3 with Joint Object Coding"
+        description = "AC-3 mejorado con codificación de objetos conjunta"
     ),
     DecoderCodecCapability(
         formatName = "AC-3 (Dolby Digital)",
         requiredExtensionId = "ffmpeg",
         extensionName = "FFmpeg Extension",
         category = "Dolby & Atmos",
-        description = "Standard 5.1 multichannel audio"
+        description = "Audio multicanal 5.1 estándar"
     ),
     DecoderCodecCapability(
         formatName = "WMA / WMA-Pro / Lossless",
@@ -107,7 +107,7 @@ private val EXTENSION_CODECS = listOf(
         requiredExtensionId = "ffmpeg",
         extensionName = "FFmpeg Extension",
         category = "Lossless & Hi-Res",
-        description = "High-resolution Apple Lossless Audio Codec"
+        description = "Codec Apple Lossless de alta resolución"
     ),
     DecoderCodecCapability(
         formatName = "Standard MIDI (.mid, .midi)",
@@ -121,14 +121,14 @@ private val EXTENSION_CODECS = listOf(
         requiredExtensionId = "ffmpeg",
         extensionName = "FFmpeg Extension",
         category = "Dolby & Atmos",
-        description = "High-definition surround cinema audio"
+        description = "Audio envolvente de cine en alta definición"
     ),
     DecoderCodecCapability(
         formatName = "Dolby TrueHD",
         requiredExtensionId = "ffmpeg",
         extensionName = "FFmpeg Extension",
         category = "Dolby & Atmos",
-        description = "Bit-for-bit lossless multichannel audio"
+        description = "Audio multicanal sin pérdida bit a bit"
     )
 )
 

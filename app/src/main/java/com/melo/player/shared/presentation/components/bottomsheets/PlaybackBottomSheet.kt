@@ -914,7 +914,7 @@ private fun PlaybackQuickSettingsCard(
                 description = {
                     val baseDesc = context.getString(R.string.settings_crossfade_desc)
                     val fullDesc = when {
-                        isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                        isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                         isAudioOffloadActive && !crossfadeEnabled -> "$baseDesc\n(Enabling will disable hardware Audio Offload)"
                         else -> baseDesc
                     }
@@ -1343,7 +1343,7 @@ private fun AudioEffectsCard(
                 description = {
                     val baseDesc = context.getString(R.string.settings_equalizer_desc)
                     val fullDesc = when {
-                        isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                        isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                         isAudioOffloadActive && !equalizerEnabled -> "$baseDesc\n(Enabling will disable hardware Audio Offload)"
                         else -> baseDesc
                     }
@@ -1377,7 +1377,7 @@ private fun AudioEffectsCard(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         val baseDesc = context.getString(R.string.bass_boost_desc)
                         val fullDesc = when {
-                            isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                            isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                             isAudioOffloadActive && !bassBoostEnabled -> "$baseDesc\n(Enabling will disable hardware Audio Offload)"
                             else -> baseDesc
                         }
@@ -1440,7 +1440,7 @@ private fun AudioEffectsCard(
                     Column(modifier = Modifier.fillMaxWidth()) {
                         val baseDesc = context.getString(R.string.virtualizer_desc)
                         val fullDesc = when {
-                            isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                            isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                             isAudioOffloadActive && !virtualizerEnabled -> "$baseDesc\n(Enabling will disable hardware Audio Offload)"
                             else -> baseDesc
                         }

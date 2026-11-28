@@ -60,7 +60,7 @@ data class FireEqualizerConfig(
         val BUILTIN_PRESETS = mapOf(
             "Flat" to List(10) { 0.0f },
             "Acoustic" to listOf(4.5f, 4.5f, 3.5f, 1.2f, 1.0f, 0.5f, 1.4f, 1.7f, 3.5f, 2.5f),
-            "Bass Booster" to listOf(6.0f, 4.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f),
+            "Refuerzo de graves" to listOf(6.0f, 4.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f),
             "Bass Reducer" to listOf(-6.0f, -4.0f, -2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f),
             "Classical" to listOf(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -3.0f, -3.0f, -3.0f, -5.0f),
             "Deep" to listOf(3.0f, 2.0f, 1.0f, 0.5f, 0.5f, 0.0f, -1.0f, -2.0f, -3.0f, -3.5f),

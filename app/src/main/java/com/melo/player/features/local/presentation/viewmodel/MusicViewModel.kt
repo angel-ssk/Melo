@@ -9574,7 +9574,7 @@ class MusicViewModel(application: Application) : AndroidViewModel(application) {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Error playing external file", e)
+            Log.e(TAG, "Error al reproducir el archivo externo", e)
             // Mark UI as not playing
             _isPlaying.value = false
             // Still update other UI elements so the user sees the song

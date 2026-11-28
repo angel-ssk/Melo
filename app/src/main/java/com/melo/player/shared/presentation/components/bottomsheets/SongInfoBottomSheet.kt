@@ -1666,7 +1666,7 @@ private fun EditSongSheet(
             isSaving = false
             Toast.makeText(
                 context, 
-                "Storage permission is required to edit audio file metadata", 
+                "Se necesita permiso de almacenamiento para editar los metadatos", 
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -1682,7 +1682,7 @@ private fun EditSongSheet(
             isSaving = false
             Toast.makeText(
                 context,
-                "Media permissions are required to edit audio file metadata",
+                "Se necesitan permisos de multimedia para editar los metadatos",
                 Toast.LENGTH_LONG
             ).show()
         }
@@ -2248,7 +2248,7 @@ private fun EditSongSheet(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            "This action cannot be undone. Make sure you have a backup if needed.",
+                            "Esta acción no se puede deshacer. Asegúrate de tener una copia de seguridad.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                         )
@@ -2699,7 +2699,7 @@ private fun EditSongSheet(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "This action cannot be undone. Make sure you have a backup if needed.",
+                        "Esta acción no se puede deshacer. Asegúrate de tener una copia de seguridad.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )

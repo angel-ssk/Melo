@@ -279,7 +279,7 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
     private val _downloadingSongIds = MutableStateFlow<Set<String>>(emptySet())
     val downloadingSongIds: StateFlow<Set<String>> = _downloadingSongIds.asStateFlow()
 
-    /** The running "Download all" of a playlist or album, null while none is running. */
+    /** The running "Descargar todo" of a playlist or album, null while none is running. */
     private val _bulkDownload = MutableStateFlow<BulkDownloadProgress?>(null)
     val bulkDownload: StateFlow<BulkDownloadProgress?> = _bulkDownload.asStateFlow()
     private var bulkDownloadJob: Job? = null
@@ -1544,7 +1544,7 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
         _isOnline.value && NetworkUtils.isNetworkAvailable(getApplication()) && !appSettings.offlineMode.value
 
     /**
-     * One download, shared by the single-track action and "Download all". Returns true when the
+     * One download, shared by the single-track action and "Descargar todo". Returns true when the
      * track is on the device afterwards. [quiet] drops the per-track toasts, which a 200-track run
      * would otherwise show twice per track.
      */
@@ -1649,7 +1649,7 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
     }
 
     /**
-     * "Download all": fetch every track of a playlist or album that is not on the device yet, one
+     * "Descargar todo": fetch every track of a playlist or album that is not on the device yet, one
      * at a time, with a single progress value ([bulkDownload]) and one toast at the end instead of
      * two per track. [targetId] is the playlist or album id, so only its detail screen shows the
      * progress; [label] names it in the toasts. One run at a time; [cancelBulkDownload] stops it
@@ -1697,12 +1697,12 @@ class StreamingMusicViewModel(application: Application) : AndroidViewModel(appli
         }
     }
 
-    /** "Download all" for a server playlist; see [downloadSongs]. */
+    /** "Descargar todo" for a server playlist; see [downloadSongs]. */
     fun downloadPlaylist(playlist: StreamingPlaylist) {
         downloadSongs(playlist.getTracks(), targetId = playlist.id, label = playlist.name)
     }
 
-    /** Stops a running "Download all" after the track in flight; finished tracks stay. */
+    /** Stops a running "Descargar todo" after the track in flight; finished tracks stay. */
     fun cancelBulkDownload() {
         bulkDownloadJob?.cancel()
     }

@@ -132,7 +132,7 @@ fun CrossfadeSettingsScreen(
                             )
                         } else if (isOffloadEnforced) {
                             Text(
-                                text = "Disabled under Lite Mode to conserve battery.",
+                                text = "Desactivado en modo ligero para ahorrar batería.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

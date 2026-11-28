@@ -171,7 +171,7 @@ fun PlaybackSettingsScreen(
                         title = context.getString(R.string.settings_skip_silence),
                         description = when {
                             isBitPerfect -> context.getString(R.string.audio_routing_bit_perfect_disabled_effect)
-                            isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                            isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                             isAudioOffloadActive && !skipSilenceEnabled -> "${context.getString(R.string.settings_skip_silence_desc)}\n(Enabling will disable hardware Audio Offload)"
                             else -> context.getString(R.string.settings_skip_silence_desc)
                         },
@@ -188,7 +188,7 @@ fun PlaybackSettingsScreen(
                         title = context.getString(R.string.settings_crossfade),
                         description = when {
                             isBitPerfect -> context.getString(R.string.audio_routing_bit_perfect_disabled_effect)
-                            isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                            isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                             crossfadeEnabled -> "${context.getString(R.string.status_active)} • ${String.format(java.util.Locale.US, "%.1f", crossfadeDuration)}s"
                             isAudioOffloadActive -> "${context.getString(R.string.status_disabled)}\n(Enabling will disable hardware Audio Offload)"
                             else -> context.getString(R.string.settings_crossfade_desc)
@@ -201,7 +201,7 @@ fun PlaybackSettingsScreen(
                         title = context.getString(R.string.settings_mono_audio),
                         description = when {
                             isBitPerfect -> context.getString(R.string.audio_routing_bit_perfect_disabled_effect)
-                            isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                            isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                             isAudioOffloadActive && !monoAudioEnabled -> "${context.getString(R.string.settings_mono_audio_desc)}\n(Enabling will disable hardware Audio Offload)"
                             else -> context.getString(R.string.settings_mono_audio_desc)
                         },
@@ -214,7 +214,7 @@ fun PlaybackSettingsScreen(
                         title = context.getString(R.string.replay_gain),
                         description = when {
                             isBitPerfect -> context.getString(R.string.audio_routing_bit_perfect_disabled_effect)
-                            isOffloadEnforced -> "Disabled under Lite Mode to conserve battery."
+                            isOffloadEnforced -> "Desactivado en modo ligero para ahorrar batería."
                             isAudioOffloadActive && !replayGain -> "${context.getString(R.string.replay_gain_desc)}\n(Enabling will disable hardware Audio Offload)"
                             else -> context.getString(R.string.replay_gain_desc)
                         },

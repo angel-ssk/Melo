@@ -201,7 +201,7 @@ class ExternalPlaybackActivity : ComponentActivity() {
         }
 
         val uri = intent.data ?: run {
-            Log.e(TAG, "Intent data is null")
+            Log.e(TAG, "El intent no contiene datos")
             Toast.makeText(this, R.string.externalplaybackactivity_unable_to_open_audio, Toast.LENGTH_SHORT).show()
             return
         }
@@ -289,7 +289,7 @@ class ExternalPlaybackActivity : ComponentActivity() {
                 Log.d(TAG, "Found existing song in MediaStore: ${existingSong.title}")
                 existingSong
             } else {
-                Log.d(TAG, "Extracting metadata from external file")
+                Log.d(TAG, "Extrayendo metadatos del archivo externo")
                 MediaUtils.extractMetadataFromUri(this@ExternalPlaybackActivity, uri)
             }
 
@@ -304,7 +304,7 @@ class ExternalPlaybackActivity : ComponentActivity() {
                 Log.d(TAG, "After playback start - isPlaying=${musicViewModel.isPlaying.value}, currentSong=${musicViewModel.currentSong.value?.title}")
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Error playing external file", e)
+            Log.e(TAG, "Error al reproducir el archivo externo", e)
             withContext(Dispatchers.Main) {
                 Toast.makeText(this@ExternalPlaybackActivity, R.string.externalplaybackactivity_failed_to_play_audio, Toast.LENGTH_SHORT).show()
             }

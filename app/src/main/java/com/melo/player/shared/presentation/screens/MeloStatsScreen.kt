@@ -368,7 +368,7 @@ private fun ListeningOverviewCard(
         val previousMs = previousStats?.totalDurationMs ?: 0L
         
         if (stats.range == StatsTimeRange.ALL_TIME || previousStats == null) {
-            "Compared with the previous period"
+            "Comparado con el periodo anterior"
         } else {
             val diffMs = currentMs - previousMs
             val absDiffMs = kotlin.math.abs(diffMs)
@@ -786,7 +786,7 @@ private fun CategoryMetricsSection(
 
                         if (entries.isEmpty()) {
                             Text(
-                                "No data available for this category yet.",
+                                "Aún no hay datos para esta categoría.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

@@ -21,7 +21,7 @@ import com.melo.player.util.HapticType
 import com.melo.player.util.HapticUtils
 
 /**
- * The "Download all" button of a server playlist or album (Go mode). Three states:
+ * The "Descargar todo" button of a server playlist or album (Go mode). Three states:
  * idle (starts the run), running (shows "done/total" and stops the run on press), and
  * complete (every track is on the device; disabled). [activeDownloadProgress] is
  * (finished, total) for a run that belongs to this screen's item, null otherwise.

@@ -6,7 +6,7 @@
 package com.melo.player.features.streaming.domain.model
 
 /**
- * Progress of a "Download all" run over one playlist or album.
+ * Progress of a "Descargar todo" run over one playlist or album.
  *
  * [targetId] is the playlist or album id the run belongs to, so a detail screen shows progress only
  * for its own item. [completed] and [failed] count finished tracks; the run ends when they add up

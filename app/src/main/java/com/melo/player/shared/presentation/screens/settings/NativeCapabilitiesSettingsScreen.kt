@@ -112,7 +112,7 @@ fun NativeCapabilitiesSettingsScreen(
     val hardwareItems = remember(systemSummary, totalStorageBytes, freeStorageBytes, refreshRate) {
         listOf(
             NativeGridItem(
-                label = "Device Model",
+                label = "Modelo del dispositivo",
                 value = "${systemSummary.brand} ${systemSummary.model}",
                 subtitle = "Manufacturer: ${Build.MANUFACTURER}",
                 onClick = { copyToClipboard("Device", "${systemSummary.brand} ${systemSummary.model}") }
@@ -124,7 +124,7 @@ fun NativeCapabilitiesSettingsScreen(
                 onClick = { copyToClipboard("Hardware", "${Build.HARDWARE} (${Build.BOARD})") }
             ),
             NativeGridItem(
-                label = "CPU Architecture",
+                label = "Arquitectura de CPU",
                 value = Build.SUPPORTED_ABIS.firstOrNull() ?: "Unknown",
                 subtitle = Build.SUPPORTED_ABIS.drop(1).take(2).joinToString(", ").ifBlank { null },
                 onClick = { copyToClipboard("Architecture", Build.SUPPORTED_ABIS.joinToString(", ")) }
@@ -133,10 +133,10 @@ fun NativeCapabilitiesSettingsScreen(
                 label = "Platform Release",
                 value = "Android ${Build.VERSION.RELEASE}",
                 subtitle = "API Level ${Build.VERSION.SDK_INT}",
-                onClick = { copyToClipboard("Android Version", "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})") }
+                onClick = { copyToClipboard("Versión de Android", "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})") }
             ),
             NativeGridItem(
-                label = "System RAM",
+                label = "RAM del sistema",
                 value = formatNativeSize(systemSummary.totalRamBytes),
                 subtitle = "${formatNativeSize(systemSummary.availableRamBytes)} Available",
                 onClick = { copyToClipboard("RAM", "${formatNativeSize(systemSummary.totalRamBytes)} (${formatNativeSize(systemSummary.availableRamBytes)} Available)") }
@@ -148,7 +148,7 @@ fun NativeCapabilitiesSettingsScreen(
                 onClick = { copyToClipboard("Storage", "${formatNativeSize(totalStorageBytes)} (${formatNativeSize(freeStorageBytes)} Free)") }
             ),
             NativeGridItem(
-                label = "Display Screen",
+                label = "Pantalla",
                 value = "${displayMetrics.widthPixels} × ${displayMetrics.heightPixels}",
                 subtitle = "${refreshRate.roundToInt()} Hz • ${displayMetrics.densityDpi} DPI",
                 onClick = { copyToClipboard("Display", "${displayMetrics.widthPixels}x${displayMetrics.heightPixels} @ ${refreshRate.roundToInt()}Hz") }
@@ -174,19 +174,19 @@ fun NativeCapabilitiesSettingsScreen(
                 onClick = { copyToClipboard("Native HAL Rate", "${capabilities.nativeSampleRate} Hz") }
             ),
             NativeGridItem(
-                label = "Buffer Frame Burst",
+                label = "Ráfaga de búfer",
                 value = "${capabilities.framesPerBuffer} frames",
                 badge = "LOW LATENCY",
                 subtitle = "Kernel burst quantum",
                 onClick = { copyToClipboard("Native Buffer Size", "${capabilities.framesPerBuffer} frames") }
             ),
             NativeGridItem(
-                label = "DSP Audio Offload",
+                label = "Descarga de audio al DSP",
                 value = if (isOffloadSupported) "Supported (${capabilities.offloadSupportedFormats.size} formats)" else "Unsupported",
                 badge = if (isOffloadSupported) "HW DSP" else "DISABLED",
                 isHighlighted = isOffloadSupported,
-                subtitle = if (isOffloadSupported) capabilities.offloadSupportedFormats.joinToString(", ") else "Direct DAC power saving",
-                onClick = { copyToClipboard("DSP Offload", if (isOffloadSupported) capabilities.offloadSupportedFormats.joinToString(", ") else "Unsupported") }
+                subtitle = if (isOffloadSupported) capabilities.offloadSupportedFormats.joinToString(", ") else "Ahorro de energía del DAC directo",
+                onClick = { copyToClipboard("Descarga al DSP", if (isOffloadSupported) capabilities.offloadSupportedFormats.joinToString(", ") else "Unsupported") }
             ),
             NativeGridItem(
                 label = "Pro Audio Stack",
@@ -201,7 +201,7 @@ fun NativeCapabilitiesSettingsScreen(
                 value = if (capabilities.isLowLatencySupported) "Supported" else "Unsupported",
                 badge = "FAST TRACK",
                 isHighlighted = capabilities.isLowLatencySupported,
-                subtitle = "Direct mixer bypass",
+                subtitle = "Derivación directa del mezclador",
                 onClick = { copyToClipboard("Low Latency", if (capabilities.isLowLatencySupported) "Supported" else "Unsupported") }
             ),
             NativeGridItem(
@@ -224,20 +224,20 @@ fun NativeCapabilitiesSettingsScreen(
                     badge = route.category.name.uppercase(Locale.US),
                     isHighlighted = route.category == AudioOutputCategory.BuiltIn || route.category == AudioOutputCategory.Bluetooth || route.category == AudioOutputCategory.Usb,
                     subtitle = "Route ID: ${route.id}",
-                    onClick = { copyToClipboard("Audio Route", "${route.name} (${route.category})") }
+                    onClick = { copyToClipboard("Salida de audio", "${route.name} (${route.category})") }
                 )
             }
         } else {
             listOf(
                 NativeGridItem(
-                    label = "Built-in Speaker",
+                    label = "Altavoz integrado",
                     value = "Available",
                     badge = "SPEAKER",
                     isHighlighted = true,
-                    subtitle = "Device internal speaker"
+                    subtitle = "Altavoz interno del dispositivo"
                 ),
                 NativeGridItem(
-                    label = "Audio Headset",
+                    label = "Auriculares",
                     value = "Ready",
                     badge = "WIRED",
                     subtitle = "3.5mm / USB type-C jack"

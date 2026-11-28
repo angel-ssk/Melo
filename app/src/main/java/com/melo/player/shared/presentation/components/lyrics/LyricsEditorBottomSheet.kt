@@ -263,7 +263,7 @@ fun LyricsEditorBottomSheet(
                 }
             }
         } catch (e: Exception) {
-            Log.w("LyricsEditor", "Unable to read lyrics document name", e)
+            Log.w("LyricsEditor", "No se pudo leer el nombre del documento de letras", e)
             null
         }
     }
@@ -503,7 +503,7 @@ fun LyricsEditorBottomSheet(
             destFile.writeText(content)
             true
         } catch (e: Exception) {
-            Log.e("LyricsEditor", "Failed to write renamed file", e)
+            Log.e("LyricsEditor", "No se pudo escribir el archivo renombrado", e)
             false
         }
     }
@@ -563,12 +563,12 @@ fun LyricsEditorBottomSheet(
                     } else {
                         Toast.makeText(
                             context,
-                            result.errorMessage ?: "Error loading lyrics file",
+                            result.errorMessage ?: "Error al cargar el archivo de letras",
                             Toast.LENGTH_LONG
                         ).show()
                     }
                 } catch (e: Exception) {
-                    Log.e("LyricsEditor", "Error loading lyrics file", e)
+                    Log.e("LyricsEditor", "Error al cargar el archivo de letras", e)
                     Toast.makeText(context, context.getString(R.string.error_loading_lyrics, e.message ?: ""), Toast.LENGTH_LONG).show()
                 }
             }
@@ -599,19 +599,19 @@ fun LyricsEditorBottomSheet(
 
     val detectedFormatLabel = remember(selectedFormat, editedLineByLine, editedSource, editedWordByWord) {
         when (selectedFormat) {
-            LyricFormat.WORD_BY_WORD -> "Word-by-Word JSON (.json)"
+            LyricFormat.WORD_BY_WORD -> "JSON palabra por palabra (.json)"
             LyricFormat.LINE_BY_LINE -> {
                 if (com.melo.player.util.LyricsParser.hasWordTimestamps(editedLineByLine)) {
-                    "Enhanced LRC (.elrc)"
+                    "LRC mejorado (.elrc)"
                 } else {
-                    "Standard LRC (.lrc)"
+                    "LRC estándar (.lrc)"
                 }
             }
             LyricFormat.SOURCE -> {
                 if (editedSource.trim().startsWith("<")) {
                     "TTML XML (.ttml)"
                 } else {
-                    "Raw Source"
+                    "Fuente original"
                 }
             }
         }
@@ -634,7 +634,7 @@ fun LyricsEditorBottomSheet(
                 onSave(editedLyrics, timeOffset, selectedFormat.name)
                 onDismiss()
             } catch (e: Exception) {
-                Log.e("LyricsEditor", "Error saving lyrics file", e)
+                Log.e("LyricsEditor", "Error al guardar el archivo de letras", e)
                 Toast.makeText(context, context.getString(R.string.error_saving_lyrics, e.message ?: ""), Toast.LENGTH_LONG).show()
             }
         }
@@ -1395,7 +1395,7 @@ private fun getDocumentDisplayName(context: Context, uri: Uri): String? {
             }
         }
     } catch (e: Exception) {
-        Log.w("LyricsEditor", "Unable to read lyrics document name", e)
+        Log.w("LyricsEditor", "No se pudo leer el nombre del documento de letras", e)
         null
     }
 }

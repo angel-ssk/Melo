@@ -580,7 +580,7 @@ fun PlaylistImportDialog(
  */
 @Composable
 fun PlaylistOperationProgressDialog(
-    operation: String, // "Importing" or "Exporting"
+    operation: String, // "Importando" or "Exportando"
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current

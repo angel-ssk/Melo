@@ -305,7 +305,7 @@ fun PerformanceSettingsScreen(onBackClick: () -> Unit) {
                     Column {
                         Spacer(modifier = Modifier.height(24.dp))
                         Text(
-                            text = if (batterySaverMode == "auto") "Auto Overrides (Enforced)" else "Manual Overrides",
+                            text = if (batterySaverMode == "auto") "Anulaciones automáticas (forzadas)" else "Anulaciones manuales",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(start = 16.dp, bottom = 8.dp)

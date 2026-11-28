@@ -92,7 +92,7 @@ object LyricsFileUtils {
             )
         } catch (e: Exception) {
             Log.e(TAG, "Failed to load lyrics from URI: $uri", e)
-            LoadResult(errorMessage = "Error loading lyrics file")
+            LoadResult(errorMessage = "Error al cargar el archivo de letras")
         }
     }
 

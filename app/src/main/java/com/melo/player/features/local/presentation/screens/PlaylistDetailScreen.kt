@@ -226,7 +226,7 @@ fun PlaylistDetailScreen(
     onAddSongs: ((List<Song>) -> Unit)? = null,
     onRemoveSongs: ((List<Song>) -> Unit)? = null,
     onToggleDownload: ((Song) -> Unit)? = null,
-    // "Download all" for server playlists (Go mode); the button is hidden while onDownloadAll is null.
+    // "Descargar todo" for server playlists (Go mode); the button is hidden while onDownloadAll is null.
     onDownloadAll: (() -> Unit)? = null,
     onCancelDownloadAll: () -> Unit = {},
     downloadedSongCount: Int = 0,
@@ -555,13 +555,13 @@ fun PlaylistDetailScreen(
             playlistName = playlist.name,
             onDismiss = { showExportDialog = false },
             onExport = { format ->
-                operationInProgress = "Exporting"
+                operationInProgress = "Exportando"
                 showOperationProgress = true
                 onExportPlaylist?.invoke(format)
                 showExportDialog = false
             },
             onExportToCustomLocation = { format, directoryUri ->
-                operationInProgress = "Exporting"
+                operationInProgress = "Exportando"
                 showOperationProgress = true
                 onExportPlaylistToCustomLocation?.invoke(format, directoryUri)
                 showExportDialog = false
@@ -574,7 +574,7 @@ fun PlaylistDetailScreen(
         PlaylistImportDialog(
             onDismiss = { showImportDialog = false },
             onImport = { uri, onResult, onRestartRequired ->
-                operationInProgress = "Importing"
+                operationInProgress = "Importando"
                 showOperationProgress = true
                 onImportPlaylist(uri, onResult, onRestartRequired)
                 showImportDialog = false
@@ -700,7 +700,7 @@ fun PlaylistDetailScreen(
             onDismissRequest = { showSongPicker = false },
             onAddSongsToPlaylist = { songs ->
                 if (onAddSongs != null) {
-                    operationInProgress = "Adding"
+                    operationInProgress = "Añadiendo"
                     showOperationProgress = true
                     onAddSongs(songs)
                     showOperationProgress = false
@@ -712,12 +712,12 @@ fun PlaylistDetailScreen(
                     operationResult = Pair(message, false)
                     showSongPicker = false
                 } else {
-                    operationInProgress = "Adding"
+                    operationInProgress = "Añadiendo"
                     showOperationProgress = true
                     val (successCount, playlistName) = musicViewModel.addSongsToPlaylist(songs, playlist.id)
                     showOperationProgress = false
                     val message = when {
-                        successCount == 0 -> "No songs added - they may already be in the playlist"
+                        successCount == 0 -> "No se añadieron canciones: puede que ya estén en la playlist"
                         successCount == songs.size -> "Added $successCount songs to $playlistName"
                         else -> "Added $successCount of ${songs.size} songs to $playlistName"
                     }
@@ -927,7 +927,7 @@ fun PlaylistDetailScreen(
                     if (playlist.songs.isNotEmpty()) {
                         add(
                             MeloMenuItem(
-                                title = if (isMultiSelectMode) "Cancel selection" else "Select songs",
+                                title = if (isMultiSelectMode) "Cancelar selección" else "Select songs",
                                 icon = if (isMultiSelectMode) MeloIcons.Close else MaterialSymbolIcon("check_box"),
                                 iconContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -949,7 +949,7 @@ fun PlaylistDetailScreen(
                     if (!isDefault && (onExportPlaylist != null || onExportPlaylistToCustomLocation != null)) {
                         add(
                             MeloMenuItem(
-                                title = "Export playlist",
+                                title = "Exportar playlist",
                                 icon = MaterialSymbolIcon("file_upload"),
                                 iconContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -965,7 +965,7 @@ fun PlaylistDetailScreen(
                     if (!isDefault && onImportPlaylist != null) {
                         add(
                             MeloMenuItem(
-                                title = "Import playlist",
+                                title = "Importar playlist",
                                 icon = MeloIcons.Actions.Download,
                                 iconContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -981,7 +981,7 @@ fun PlaylistDetailScreen(
                     if (canEditPlaylist) {
                         add(
                             MeloMenuItem(
-                                title = "Customize image",
+                                title = "Personalizar imagen",
                                 icon = MeloIcons.Image,
                                 iconContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -997,7 +997,7 @@ fun PlaylistDetailScreen(
                     if (!isDefault) {
                         add(
                             MeloMenuItem(
-                                title = "Rename playlist",
+                                title = "Renombrar playlist",
                                 icon = MeloIcons.Edit,
                                 iconContainerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -1014,7 +1014,7 @@ fun PlaylistDetailScreen(
                     if (!isDefault) {
                         add(
                             MeloMenuItem(
-                                title = "Delete playlist",
+                                title = "Eliminar playlist",
                                 icon = MeloIcons.Delete,
                                 iconContainerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f),
                                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
@@ -1159,7 +1159,7 @@ fun PlaylistDetailScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 6.dp, vertical = 8.dp),
                         focusRequester = searchFocusRequester,
-                        hint = "Find a track in this playlist"
+                        hint = "Buscar una canción en esta playlist"
                     )
                 }
                 
@@ -1586,7 +1586,7 @@ fun PlaylistDetailScreen(
                                             .fillMaxWidth()
                                             .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                                         focusRequester = searchFocusRequester,
-                                        hint = "Find a track in this playlist"
+                                        hint = "Buscar una canción en esta playlist"
                                     )
                                 }
                             }
@@ -1953,7 +1953,7 @@ fun PlaylistDetailScreen(
                             ) {
                                 Icon(
                                     imageVector = if (showSearchBar) MeloIcons.Close else MeloIcons.Search,
-                                    contentDescription = if (showSearchBar) "Close search" else "Search",
+                                    contentDescription = if (showSearchBar) "Cerrar búsqueda" else "Search",
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -2047,7 +2047,7 @@ fun PlaylistDetailScreen(
                             ) {
                                 Icon(
                                     imageVector = if (isMultiSelectMode) MeloIcons.Close else MaterialSymbolIcon("check_box"),
-                                    contentDescription = if (isMultiSelectMode) "Cancel selection" else "Select songs",
+                                    contentDescription = if (isMultiSelectMode) "Cancelar selección" else "Select songs",
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
@@ -2645,7 +2645,7 @@ fun PlaylistDetailScreen(
                             ) {
                                 Icon(
                                     imageVector = if (showSearchBar) MeloIcons.Close else MeloIcons.Search,
-                                    contentDescription = if (showSearchBar) "Close search" else "Search",
+                                    contentDescription = if (showSearchBar) "Cerrar búsqueda" else "Search",
                                     modifier = Modifier.size(24.dp)
                                 )
                             }

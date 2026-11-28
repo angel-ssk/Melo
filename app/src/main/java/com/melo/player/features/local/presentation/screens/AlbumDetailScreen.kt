@@ -219,7 +219,7 @@ fun AlbumDetailScreen(
         onComplete: (successCount: Int, failCount: Int) -> Unit
     ) -> Unit)? = null,
     isStreamingMode: Boolean = false,
-    // "Download all" for server albums (Go mode); the button is hidden while onDownloadAll is null.
+    // "Descargar todo" for server albums (Go mode); the button is hidden while onDownloadAll is null.
     onDownloadAll: (() -> Unit)? = null,
     onCancelDownloadAll: () -> Unit = {},
     downloadedSongCount: Int = 0,

@@ -20,8 +20,8 @@ class FastConvolver {
     companion object {
         const val PRESET_STUDIO_MASTER = "Studio Master"
         const val PRESET_WARM_TUBE = "Warm Tube"
-        const val PRESET_ANALOG_TAPE = "Analog Tape"
-        const val PRESET_ACOUSTIC_ROOM = "Acoustic Room"
+        const val PRESET_ANALOG_TAPE = "Cinta analógica"
+        const val PRESET_ACOUSTIC_ROOM = "Sala acústica"
 
         val BUILTIN_PRESETS = listOf(
             PRESET_STUDIO_MASTER,

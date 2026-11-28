@@ -941,7 +941,7 @@ fun EditAlbumSheet(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        "This action cannot be undone. Make sure you have a backup if needed.",
+                        "Esta acción no se puede deshacer. Asegúrate de tener una copia de seguridad.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                     )

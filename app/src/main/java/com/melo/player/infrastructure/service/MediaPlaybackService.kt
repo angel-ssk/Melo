@@ -3012,7 +3012,7 @@ notificationManager.createNotificationChannel(sleepTimerChannel)
                     outputDeviceName = devName ?: "Wired Audio Output"
                 }
                 else -> {
-                    outputDeviceType = "Built-in Speaker"
+                    outputDeviceType = "Altavoz integrado"
                     outputDeviceName = "Device Speaker"
                 }
             }

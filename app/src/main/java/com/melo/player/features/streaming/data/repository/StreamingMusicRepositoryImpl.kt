@@ -223,7 +223,7 @@ class StreamingMusicRepositoryImpl(
     }
 
     /**
-     * Serialised on [downloadedSongsMap]: "Download all" finishes tracks back to back on IO, and
+     * Serialised on [downloadedSongsMap]: "Descargar todo" finishes tracks back to back on IO, and
      * two unsynchronised writers would race on the map and on the index file.
      */
     private fun saveDownloadedSongsIndex() {

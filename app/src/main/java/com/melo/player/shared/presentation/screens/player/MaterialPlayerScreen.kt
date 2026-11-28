@@ -586,12 +586,12 @@ fun MaterialPlayerScreen(
                     } else {
                         Toast.makeText(
                             context,
-                            result.errorMessage ?: "Error loading lyrics file",
+                            result.errorMessage ?: "Error al cargar el archivo de letras",
                             Toast.LENGTH_LONG
                         ).show()
                     }
                 } catch (e: Exception) {
-                    Log.e("MaterialPlayerScreen", "Error loading lyrics file", e)
+                    Log.e("MaterialPlayerScreen", "Error al cargar el archivo de letras", e)
                     Toast.makeText(context, context.getString(R.string.error_loading_lyrics, e.message ?: ""), Toast.LENGTH_LONG).show()
                 }
             }

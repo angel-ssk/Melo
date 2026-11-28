@@ -1061,7 +1061,7 @@ fun LibraryScreen(
                                 when (currentTabId) {
                                     "ALBUMS" -> HeaderAction(
                                         icon = if (albumViewType == AlbumViewType.LIST) MeloIcons.GridView else MaterialSymbolIcon("view_list", filled = true),
-                                        contentDescription = if (albumViewType == AlbumViewType.LIST) "Switch to Grid View" else "Switch to List View",
+                                        contentDescription = if (albumViewType == AlbumViewType.LIST) "Cambiar a vista de cuadrícula" else "Cambiar a vista de lista",
                                         onClick = {
                                             HapticUtils.performHapticFeedback(context, haptics, HapticType.HEAVY)
                                             appSettings.setAlbumViewType(if (albumViewType == AlbumViewType.LIST) AlbumViewType.GRID else AlbumViewType.LIST)
@@ -1069,7 +1069,7 @@ fun LibraryScreen(
                                     )
                                     "ARTISTS", "ALBUM_ARTISTS" -> HeaderAction(
                                         icon = if (artistViewType == ArtistViewType.LIST) MeloIcons.GridView else MaterialSymbolIcon("view_list", filled = true),
-                                        contentDescription = if (artistViewType == ArtistViewType.LIST) "Switch to Grid View" else "Switch to List View",
+                                        contentDescription = if (artistViewType == ArtistViewType.LIST) "Cambiar a vista de cuadrícula" else "Cambiar a vista de lista",
                                         onClick = {
                                             HapticUtils.performHapticFeedback(context, haptics, HapticType.HEAVY)
                                             appSettings.setArtistViewType(if (artistViewType == ArtistViewType.LIST) ArtistViewType.GRID else ArtistViewType.LIST)
@@ -1077,7 +1077,7 @@ fun LibraryScreen(
                                     )
                                     "PLAYLISTS" -> HeaderAction(
                                         icon = if (playlistViewType == PlaylistViewType.LIST) MeloIcons.GridView else MaterialSymbolIcon("view_list", filled = true),
-                                        contentDescription = if (playlistViewType == PlaylistViewType.LIST) "Switch to Grid View" else "Switch to List View",
+                                        contentDescription = if (playlistViewType == PlaylistViewType.LIST) "Cambiar a vista de cuadrícula" else "Cambiar a vista de lista",
                                         onClick = {
                                             HapticUtils.performHapticFeedback(context, haptics, HapticType.HEAVY)
                                             appSettings.setPlaylistViewType(if (playlistViewType == PlaylistViewType.LIST) PlaylistViewType.GRID else PlaylistViewType.LIST)
@@ -5491,7 +5491,7 @@ fun PlaylistFabMenu(
         listOfNotNull(
             Triple("New playlist", MeloIcons.Add, onCreatePlaylist),
             onImportPlaylist?.let {
-                Triple("Import playlist", MeloIcons.Actions.Download, it)
+                Triple("Importar playlist", MeloIcons.Actions.Download, it)
             },
             onExportPlaylists?.let {
                 Triple("Export playlists", MaterialSymbolIcon("file_upload"), it)
@@ -5527,7 +5527,7 @@ fun PlaylistFabMenu(
                 }
                 Icon(
                     imageVector = imageVector,
-                    contentDescription = if (expanded) "Close playlist menu" else "Open playlist menu",
+                    contentDescription = if (expanded) "Cerrar menú de playlist" else "Open playlist menu",
                     modifier = Modifier
                         .size(24.dp)
                         .animateIcon({ checkedProgress })
@@ -5542,7 +5542,7 @@ fun PlaylistFabMenu(
                     if (index == menuItems.lastIndex) {
                         customActions = listOf(
                             CustomAccessibilityAction(
-                                label = "Close menu",
+                                label = "Cerrar menú",
                                 action = {
                                     onExpandedChange(false)
                                     true

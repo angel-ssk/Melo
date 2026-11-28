@@ -4665,7 +4665,7 @@ private fun LocalNavigationContent(
                                                     targetPlaylistId
                                                 )
                                                 val message = when {
-                                                    successCount == 0 -> "No songs added - they may already be in the playlist"
+                                                    successCount == 0 -> "No se añadieron canciones: puede que ya estén en la playlist"
                                                     successCount == songsToAdd.size -> "Added $successCount songs to $playlistName"
                                                     else -> "Added $successCount of ${songsToAdd.size} songs to $playlistName"
                                                 }
