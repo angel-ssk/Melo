@@ -25,16 +25,16 @@ dependencies {
 }
 
 // Official libmpv (LGPL) is downloaded on demand so no 126 MB binary lives in Git.
-val mpvDir = layout.buildDirectory.dir("native/mpv")
-val mpvDll = mpvDir.map { it.file("libmpv-2.dll") }
+val desktopBuildDir = File(projectDir, "build")
+val mpvDirFile = File(desktopBuildDir, "native/mpv")
+val mpvDllFile = File(mpvDirFile, "libmpv-2.dll")
 
-val downloadMpv by tasks.registering {
-    outputs.file(mpvDll)
+val downloadMpv = tasks.register("downloadMpv") {
+    outputs.file(mpvDllFile)
     doLast {
-        val dll = mpvDll.get().asFile
-        if (dll.exists()) return@doLast
-        dll.parentFile.mkdirs()
-        val zip = File(layout.buildDirectory.get().asFile, "tmp/mpv-lgpl.zip")
+        if (mpvDllFile.exists()) return@doLast
+        mpvDllFile.parentFile.mkdirs()
+        val zip = File(desktopBuildDir, "tmp/mpv-lgpl.zip")
         zip.parentFile.mkdirs()
         val url = "https://github.com/mpv-player/mpv/releases/download/v0.42.0/" +
             "libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip"
@@ -45,13 +45,13 @@ val downloadMpv by tasks.registering {
             var entry = zis.nextEntry
             while (entry != null) {
                 if (entry.name == "libmpv-2.dll") {
-                    dll.outputStream().use { output -> zis.copyTo(output) }
+                    mpvDllFile.outputStream().use { output -> zis.copyTo(output) }
                     break
                 }
                 entry = zis.nextEntry
             }
         }
-        check(dll.exists()) { "No se pudo extraer libmpv-2.dll del release oficial" }
+        check(mpvDllFile.exists()) { "No se pudo extraer libmpv-2.dll del release oficial" }
     }
 }
 
@@ -77,10 +77,10 @@ compose.desktop {
 tasks.matching { it.name == "run" }.configureEach {
     dependsOn(downloadMpv)
     if (this is org.gradle.api.tasks.JavaExec) {
-        systemProperty("jna.library.path", mpvDir.get().asFile.absolutePath)
+        systemProperty("jna.library.path", mpvDirFile.absolutePath)
     }
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
 }
