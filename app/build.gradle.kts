@@ -36,7 +36,7 @@ android {
         
         val overrideVersionCode = project.findProperty("versionCodeOverride")?.toString()?.toIntOrNull()
         val overrideVersionName = project.findProperty("versionNameOverride")?.toString()
-        versionCode = overrideVersionCode ?: 1001000
+        versionCode = overrideVersionCode ?: 1106001
         versionName = overrideVersionName ?: "1.1"
 
         val overrideReleaseDate = project.findProperty("releaseDateOverride")?.toString()

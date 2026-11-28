@@ -435,7 +435,7 @@ fun AlbumDetailScreen(
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(modifier = Modifier.fillMaxSize()) {
                 // Full-screen blurred backdrop (like FullScreenLyricsView)
-                if (albumScreenGradientBlur && !MeloApplication.isLowRam) {
+                if (albumScreenGradientBlur && !basicMode && !MeloApplication.isLowRam) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()

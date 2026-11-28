@@ -152,6 +152,7 @@ fun ArtistDetailScreen(
     val isLandscapeTablet = isTablet && windowScreenWidthDp() > windowScreenHeightDp()
 
     val appSettings = remember { AppSettings.getInstance(context) }
+    val basicMode by appSettings.basicMode.collectAsState()
     val groupByAlbumArtist by appSettings.groupByAlbumArtist.collectAsState()
     val artistSeparatorEnabled by appSettings.artistSeparatorEnabled.collectAsState()
     val artistSeparatorDelimiters by appSettings.artistSeparatorDelimiters.collectAsState()
@@ -354,7 +355,7 @@ fun ArtistDetailScreen(
 
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(modifier = Modifier.fillMaxSize()) {
-                if (albumScreenGradientBlur && !MeloApplication.isLowRam) {
+                if (albumScreenGradientBlur && !basicMode && !MeloApplication.isLowRam) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()

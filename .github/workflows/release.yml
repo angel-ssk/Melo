@@ -39,6 +39,7 @@ jobs:
           mkdir -p config/signing
           mkdir -p .config
           printf '%s' "$SIGNING_KEYSTORE" | base64 -di > ./config/signing/melo_keystore.jks
+          printf '%s' "$SIGNING_KEYSTORE" | base64 -di > ./.config/melo-release.jks
           printf '%s' "$SIGNING_PROPERTIES" | base64 -di > ./.config/keystore.properties
           printf '%s' "$PRIVATE_PROPERTIES" | base64 -di > ./config/signing/private.properties
 

@@ -283,7 +283,7 @@ private sealed class SyntacticLrc {
                                 a.set(null)
                                 var aaa: String = aa
                                 var i = 0
-                                while (aaa.last() == '\n') {
+                                while (aaa.isNotEmpty() && aaa.last() == '\n') {
                                     i++
                                     aaa = aaa.dropLast(1)
                                 }
@@ -601,7 +601,7 @@ fun parseLrc(lyricText: String, trimEnabled: Boolean, multiLineEnabled: Boolean)
             }
             is SyntacticLrc.LyricText -> {
                 hadLyricSinceWordSync = true
-                currentLine.add(Pair(lastWordSyncPoint ?: lastSyncPoint!!, element.text))
+                currentLine.add(Pair(lastWordSyncPoint ?: (lastSyncPoint ?: 0uL), element.text))
             }
             is SyntacticLrc.NewLine -> {
                 val words = if (currentLine.size > 1 || hadWordSyncSinceNewLine) {
@@ -667,7 +667,7 @@ fun parseLrc(lyricText: String, trimEnabled: Boolean, multiLineEnabled: Boolean)
                     }
                     val start = if (currentLine.isNotEmpty()) lastSyncPoint
                         ?: currentLine.first().first
-                    else lastWordSyncPoint ?: lastSyncPoint!!
+                    else lastWordSyncPoint ?: (lastSyncPoint ?: 0uL)
                     val lastWordSyncForEnd = lastWordSyncPoint?.let { it - 1uL }
                     val lastWordBegin = words?.lastOrNull()?.begin
                     val end = pendingLineEndSyncPoint?.also { pendingLineEndSyncPoint = null }
@@ -697,11 +697,11 @@ fun parseLrc(lyricText: String, trimEnabled: Boolean, multiLineEnabled: Boolean)
                     }
                 } else if (lastWordSyncPoint != null || lastSyncPoint != null) {
                     out.lastOrNull()?.let {
-                        out[out.size - 1] = it.copy(end = lastWordSyncPoint ?: lastSyncPoint!!,
+                        out[out.size - 1] = it.copy(end = lastWordSyncPoint ?: (lastSyncPoint ?: 0uL),
                             endIsImplicit = false)
                         val lrcWords = it.words
                         if (lrcWords?.lastOrNull()?.let { w -> w.endInclusive == null } == true) {
-                            lrcWords.last().endInclusive = lastWordSyncPoint ?: lastSyncPoint!!
+                            lrcWords.last().endInclusive = lastWordSyncPoint ?: (lastSyncPoint ?: 0uL)
                         }
                     }
                 }
@@ -1694,7 +1694,7 @@ fun parseSrt(lyricText: String, trimEnabled: Boolean): SemanticLyrics? {
         val l = lastTs == ts
         lastTs = ts
         SemanticLyrics.LyricLine(
-            it.cues[0].text!!.toString().let { text ->
+            (it.cues.firstOrNull()?.text?.toString().orEmpty()).let { text ->
                 if (trimEnabled)
                     text.trim()
                 else text

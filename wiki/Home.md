@@ -42,4 +42,4 @@ Melo is a modern, open-source music player for Android with Material 3 design, f
 
 ---
 
-**Made with ❤️ by Team ChromaHub**
+**Made with ❤️ by Melo contributors**

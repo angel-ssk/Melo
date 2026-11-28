@@ -245,8 +245,11 @@ class MeloPlayerEngine(
         }
 
         override fun onVolumeChanged(volume: Float) {
-            if (!transitionRunning && !isInternalVolumeAdjustment) {
+            if (!isInternalVolumeAdjustment) {
+                // Keep the user's volume even during a crossfade: the fade loop
+                // reads `userVolume` on every step instead of a stale snapshot.
                 userVolume = volume
+                if (!transitionRunning && ::playerA.isInitialized) playerA.volume = userVolume
                 if (com.melo.player.BuildConfig.DEBUG) Log.d(TAG, "User volume updated: $userVolume")
             }
         }
@@ -820,7 +823,6 @@ class MeloPlayerEngine(
 
         val outgoingPlayer = playerA
         val incomingPlayer = playerB
-        val targetVolume = userVolume
 
         val outgoingMediaItemCount = outgoingPlayer.mediaItemCount
         val currentOutgoingIndex = outgoingPlayer.currentMediaItemIndex
@@ -916,7 +918,7 @@ class MeloPlayerEngine(
 
         if (incomingReady || settings.isManualSkip) {
             playerA.volume = 0f
-            playerB.volume = targetVolume
+            playerB.volume = userVolume
             if (!playerB.isPlaying && playerB.playbackState == Player.STATE_READY) {
                 playerB.play()
             }
@@ -956,11 +958,13 @@ class MeloPlayerEngine(
                 if (!transitionRunning) break
 
                 val progress = (elapsed.toFloat() / fadeDuration).coerceIn(0f, 1f)
-                val volIn = calculateVolumeIn(progress, settings.curveIn) * targetVolume
-                val volOut = calculateVolumeOut(progress, settings.curveOut) * targetVolume
+                // Read live: a volume change mid-crossfade must be honored immediately.
+                val liveVolume = userVolume.coerceIn(0f, 1f)
+                val volIn = calculateVolumeIn(progress, settings.curveIn) * liveVolume
+                val volOut = calculateVolumeOut(progress, settings.curveOut) * liveVolume
 
-                playerA.volume = volIn.coerceIn(0f, targetVolume)
-                playerB.volume = volOut.coerceIn(0f, targetVolume)
+                playerA.volume = volIn.coerceIn(0f, liveVolume)
+                playerB.volume = volOut.coerceIn(0f, liveVolume)
 
                 if (playerA.playbackState == Player.STATE_ENDED) {
                     break
@@ -970,7 +974,7 @@ class MeloPlayerEngine(
                 elapsed += stepMs
             }
         } else {
-            playerA.volume = targetVolume
+            playerA.volume = userVolume
             if (playerA.playbackState == Player.STATE_READY) {
                 playerA.play()
             } else {
@@ -979,7 +983,7 @@ class MeloPlayerEngine(
         }
 
         playerB.volume = 0f
-        playerA.volume = targetVolume
+        playerA.volume = userVolume
 
         playerB.pause()
         playerB.stop()

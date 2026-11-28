@@ -5016,7 +5016,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
     /**
      * Creates a complete backup of all app data as JSON
      */
-    fun createBackup(sections: BackupRestoreSections = BackupRestoreSections()): String {
+    suspend fun createBackup(sections: BackupRestoreSections = BackupRestoreSections()): String {
         val backupData = mutableMapOf<String, Any?>()
         val preferencesTypes = mutableMapOf<String, String>()
 
@@ -5063,7 +5063,7 @@ private val _autoCheckForUpdates = MutableStateFlow(prefs.getBoolean(KEY_AUTO_CH
         if (effectiveSections.includeLibraryData) {
             try {
             val playlistsJson = try {
-                kotlinx.coroutines.runBlocking {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     val db = com.melo.player.features.local.data.database.MeloDatabase.getInstance(context)
                     val playlistDao = db.playlistDao()
                     val dbPlaylists = playlistDao.getAllPlaylists()

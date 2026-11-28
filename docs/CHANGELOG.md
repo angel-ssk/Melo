@@ -10,6 +10,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - 
 
+## [1.1] - 2026-11-28
+
+### Added
+- Letras externas completas y sincronización word-by-word con presets (`DEFAULT`, `BOUNCE`, `SLIDE`, `GLOW`, `KARAOKE`, `MINIMAL`).
+- Desfase manual de letras persistido en Ajustes; carátulas animadas (Canvas) con pausa en Modo básico / gama baja.
+- Reproducción externa con vista de letras completa y salto al tocar.
+- Changelogs de tienda en español e inglés; descripciones adaptadas a reproductor **solo local**.
+
+### Fixed
+- Espacios en letras word-by-word y umbral de progreso monotónico alineado a 1000 ms en ambas vistas.
+- Lectura de letras incrustadas vía Uri `content://`; circuit breaker con TTL de 10 min para búsquedas fallidas.
+- Normalización de carpetas multi-disco, whitelist en el fallback de MediaStore y observador en `Dispatchers.IO`.
+- Cola de búsqueda/filtros ya no se amplía a toda la biblioteca; IDs UUID para playlists.
+- Estadísticas fuera del hilo principal; buffers de audio liberados al cerrar el engine.
+- Galleta expressive de 9 piezas animada en búsqueda (solo la forma gira, no la lupa).
+
+### Changed
+- Cachés negativas de carátulas con TTL de 30 min; arranque diferido de CrashReporter/LeakCanary.
+- Fuentes e interfaz en español con Nunito; capturas del repo reemplazadas por capturas de Melo.
+
+## [1.0] - 2026-11-20
+
+### Added
+- Primera versión pública de Melo: reproductor local, biblioteca, cola, favoritos, playlists, letras, estadísticas y respaldo.
+- Identidad Melo, tema Material 3 Expressive con Nunito y optimizaciones para gama baja.
+
 ## [5.6.506.1360] - 2026-11-24
 
 ### Added

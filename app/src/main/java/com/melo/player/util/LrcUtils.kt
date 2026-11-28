@@ -65,20 +65,20 @@ object LrcUtils {
                 if (ret is SyncedLyrics && Flags.HIDE_SAME_TRANSLATIONS)
                     ret = ret.copy(text = ret.text.filterIndexed { i, it ->
                         !it.isTranslated || it.text != ret.text.subList(0, i)
-                            .last { !it.isTranslated }.text
+                            .lastOrNull { !it.isTranslated }?.text
                     })
                 ret
             } catch (e: Exception) {
                 if (parserOptions.errorText == null)
                     throw e
-                Log.e(TAG, Log.getThrowableString(e)!!)
+                Log.e(TAG, Log.getThrowableString(e) ?: e.toString())
                 Log.e(TAG, "The lyrics are:\n$lyrics")
                 SemanticLyrics.UnsyncedLyrics(
                     listOf(
                         parserOptions.errorText + "\n\n${
                             Log.getThrowableString(
                                 e
-                            )!!
+                            ) ?: e.toString()
                         }\n\n$lyrics" to null
                     )
                 )
@@ -130,7 +130,7 @@ object LrcUtils {
             }
             val hasWords = it.text.find { it.words != null } != null
             val hasTl = it.text.find { it.isTranslated } != null
-            if (hasWords) 10 else 0 + if (hasTl) 1 else 0
+            (if (hasWords) 10 else 0) + (if (hasTl) 1 else 0)
         }
         return out
     }
@@ -164,7 +164,7 @@ object LrcUtils {
                 lrcFile.readBytes().toString(Charset.defaultCharset())
             else null
         } catch (e: Exception) {
-            Log.e(TAG, Log.getThrowableString(e)!!)
+            Log.e(TAG, Log.getThrowableString(e) ?: e.toString())
             return errorText
         }
     }

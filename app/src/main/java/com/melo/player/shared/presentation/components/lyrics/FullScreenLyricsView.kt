@@ -284,7 +284,7 @@ fun FullScreenLyricsView(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .then(if (MeloApplication.isLowRam) Modifier else Modifier.blur(56.dp))
+                        .then(if (motionAllowed) Modifier.blur(56.dp) else Modifier)
                         .alpha(0.68f)
                 ) {
                     // Blurred base cover art

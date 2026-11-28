@@ -411,7 +411,7 @@ object LyricsParser {
         if (lrcContent.isBlank()) return emptyList()
         val trim = runCatching { AppSettings.getInstance(com.melo.player.MeloApplication.instance).trimLyrics.value }.getOrDefault(true)
         val autoWordSync = runCatching { AppSettings.getInstance(com.melo.player.MeloApplication.instance).translationAutoWord.value }.getOrDefault(false)
-        val options = LrcUtils.LrcParserOptions(trim = trim, multiLine = true, errorText = null, autoWordSync = autoWordSync)
+        val options = LrcUtils.LrcParserOptions(trim = trim, multiLine = true, errorText = "", autoWordSync = autoWordSync)
         val parsed = LrcUtils.parseLyrics(lrcContent, audioMimeType = null, parserOptions = options, format = LrcUtils.LyricFormat.LRC)
         
         if (parsed is SemanticLyrics.SyncedLyrics) {
@@ -511,7 +511,7 @@ object LyricsParser {
         if (lrcContent.isBlank()) return emptyList()
         val trim = runCatching { AppSettings.getInstance(com.melo.player.MeloApplication.instance).trimLyrics.value }.getOrDefault(true)
         val autoWordSync = runCatching { AppSettings.getInstance(com.melo.player.MeloApplication.instance).translationAutoWord.value }.getOrDefault(false)
-        val options = LrcUtils.LrcParserOptions(trim = trim, multiLine = true, errorText = null, autoWordSync = autoWordSync)
+        val options = LrcUtils.LrcParserOptions(trim = trim, multiLine = true, errorText = "", autoWordSync = autoWordSync)
         val parsed = LrcUtils.parseLyrics(lrcContent, audioMimeType = null, parserOptions = options, format = LrcUtils.LyricFormat.LRC)
         
         if (parsed is SemanticLyrics.SyncedLyrics) {
