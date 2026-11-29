@@ -450,7 +450,7 @@
     <string name="common_home">الصفحة الرئيسية</string>
     <string name="common_library">المكتبة</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">الموسيقى الخاصة بك، Melo</string>
+    <string name="splash_tagline">موسيقاك تبقى لك</string>
     <string name="splash_ready">جاهز للانطلاق</string>
     <!-- Audio Quality -->
     
@@ -478,7 +478,7 @@
     <string name="updates_channel_desc">اختر قناة التحديث التي تريد متابعتها:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">مرحبا بكم في</string>
-    <string name="onboarding_welcome_subtitle">الموسيقى الخاصة بك، Melo</string>
+    <string name="onboarding_welcome_subtitle">موسيقاك تبقى لك</string>
     <string name="onboarding_get_started">ابدأ</string>
     <string name="onboarding_android13_notice">Android 13+ إشعار</string>
     <string name="onboarding_android13_desc">في إصدارات Android الأحدث، سترى طلبات أذونات متعددة. يرجى منح حق الوصول إلى الملفات الصوتية والإخطارات للحصول على أفضل تجربة.</string>

@@ -406,7 +406,7 @@
     <string name="common_home">Ana sayfa</string>
     <string name="common_library">Kütüphane</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Müziğiniz, Melo\'ınız</string>
+    <string name="splash_tagline">Müziğiniz sizin olmaya devam ediyor</string>
     <string name="splash_ready">Çığır açmaya hazırız!</string>
     <!-- Audio Quality -->
     
@@ -434,7 +434,7 @@
     <string name="updates_channel_desc">Hangi güncelleme kanalını takip edeceğinizi seçin:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Hoş Geldiniz</string>
-    <string name="onboarding_welcome_subtitle">Müziğiniz, Melo\'ınız</string>
+    <string name="onboarding_welcome_subtitle">Müziğiniz sizin olmaya devam ediyor</string>
     <string name="onboarding_get_started">Başlayın</string>
     <string name="onboarding_android13_notice">Android 13+ Bildirimi</string>
     <string name="onboarding_android13_desc">Daha yeni Android sürümlerinde birden fazla izin isteği göreceksiniz. En iyi deneyim için lütfen ses dosyalarına ve bildirimlere erişim izni verin.</string>

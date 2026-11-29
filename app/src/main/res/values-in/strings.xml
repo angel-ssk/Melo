@@ -395,7 +395,7 @@
     <string name="common_home">Rumah</string>
     <string name="common_library">Perpustakaan</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Musik Anda, Melo Anda</string>
+    <string name="splash_tagline">Musik Anda tetap milik Anda</string>
     <string name="splash_ready">Siap beraksi!</string>
     <!-- Audio Quality -->
     
@@ -423,7 +423,7 @@
     <string name="updates_channel_desc">Pilih saluran pembaruan mana yang akan diikuti:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Selamat datang di</string>
-    <string name="onboarding_welcome_subtitle">Musik Anda, Melo Anda</string>
+    <string name="onboarding_welcome_subtitle">Musik Anda tetap milik Anda</string>
     <string name="onboarding_get_started">Memulai</string>
     <string name="onboarding_android13_notice">Android 13+ Pemberitahuan</string>
     <string name="onboarding_android13_desc">Pada versi Android yang lebih baru, Anda akan melihat beberapa permintaan izin. Harap berikan akses ke file audio dan notifikasi untuk pengalaman terbaik.</string>
@@ -2910,7 +2910,7 @@
     <string name="released_on">Dirilis: %1$s</string>
     <string name="melocookiewidget_melo_logo">Logo Melo</string>
     <string name="melolyricswidget_no_lyrics_available">Tidak ada lirik tersedia</string>
-    <string name="melolyricswidget_tagline">Musik Anda, Irama Anda</string>
+    <string name="melolyricswidget_tagline">Musik Anda tetap milik Anda</string>
     <string name="melolyricswidget_open_to_play">Buka Melo untuk memutar musik</string>
     <string name="melostatswidget_listening">mendengarkan</string>
     <string name="melowidgetpreview_lyrics_widget">Widget Lirik</string>

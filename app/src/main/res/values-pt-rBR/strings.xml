@@ -417,7 +417,7 @@
     <string name="common_home">Início</string>
     <string name="common_library">Biblioteca</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Sua música, seu Melo</string>
+    <string name="splash_tagline">Sua música continua sua</string>
     <string name="splash_ready">Pronto para curtir!</string>
     <!-- Audio Quality -->
     
@@ -445,7 +445,7 @@
     <string name="updates_channel_desc">Escolha qual canal de atualização seguir:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Bem-vindo ao</string>
-    <string name="onboarding_welcome_subtitle">Sua música, seu Melo</string>
+    <string name="onboarding_welcome_subtitle">Sua música continua sua</string>
     <string name="onboarding_get_started">Começar</string>
     <string name="onboarding_android13_notice">Aviso para Android 13+</string>
     <string name="onboarding_android13_desc">Nas versões mais recentes do Android, você verá diversas solicitações de permissão. Por favor, conceda acesso a arquivos de áudio e notificações para obter a melhor experiência.</string>
@@ -2697,7 +2697,7 @@
     <string name="lyrics_import_preferences_desc">Restaura as configurações de fonte específicas de cada música e tags personalizadas a partir de um CSV</string>
     <string name="licenses_desc_jaudiotagger">Biblioteca de edição de metadados de áudio para Java</string>
     <string name="licenses_desc_taglib">Bindings de análise e edição de metadados de áudio</string>
-    <string name="melolyricswidget_tagline">Sua música, seu Melo</string>
+    <string name="melolyricswidget_tagline">Sua música continua sua</string>
     <string name="lyrics_rename_lrc_body">O nome do arquivo LRC carregado \'%1$s\' é diferente do nome do arquivo da música. Deseja renomeá-lo para coincidir com a música ou associá-lo como um arquivo com tag personalizada?</string>
     <string name="lyrics_tag_keep_custom">Adicionar tag / manter personalizada</string>
     <string name="lyrics_rename_permission_denied">Não foi possível renomear (permissão negada). O arquivo personalizado foi marcado com tag em vez disso.</string>

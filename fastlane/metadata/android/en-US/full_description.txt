@@ -1,4 +1,4 @@
-Your Music, Your Melo
+Your music stays yours
 
 Experience your music collection like never before. Melo is a beautiful, open-source Material You music player built for audiophiles, for local playback only — no streaming, no tracking, no ads.  
 

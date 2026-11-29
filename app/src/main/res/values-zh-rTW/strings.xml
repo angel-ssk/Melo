@@ -395,7 +395,7 @@
     <string name="common_home">首頁</string>
     <string name="common_library">音樂庫</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">你的音樂，你的Melo</string>
+    <string name="splash_tagline">你的音樂，始終屬於你</string>
     <string name="splash_ready">準備好！</string>
     <!-- Audio Quality -->
     
@@ -423,7 +423,7 @@
     <string name="updates_channel_desc">更新管道選項：</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">歡迎來到</string>
-    <string name="onboarding_welcome_subtitle">你的音樂，你的Melo</string>
+    <string name="onboarding_welcome_subtitle">你的音樂，始終屬於你</string>
     <string name="onboarding_get_started">開始使用</string>
     <string name="onboarding_android13_notice">Android 13+通知</string>
     <string name="onboarding_android13_desc">在較新的 Android 版本上，您將看到多個權限請求。請授予音訊檔案和通知的存取權限，以獲得最佳體驗。</string>

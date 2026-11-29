@@ -406,7 +406,7 @@
     <string name="common_home">Thuis</string>
     <string name="common_library">Bibliotheek</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Jouw muziek, jouw Melo</string>
+    <string name="splash_tagline">Jouw muziek blijft van jou</string>
     <string name="splash_ready">Klaar om te grooven!</string>
     <!-- Audio Quality -->
     
@@ -434,7 +434,7 @@
     <string name="updates_channel_desc">Kies welk updatekanaal je wilt volgen:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Welkom bij</string>
-    <string name="onboarding_welcome_subtitle">Jouw muziek, jouw Melo</string>
+    <string name="onboarding_welcome_subtitle">Jouw muziek blijft van jou</string>
     <string name="onboarding_get_started">Aan de slag</string>
     <string name="onboarding_android13_notice">Android 13+ Let op</string>
     <string name="onboarding_android13_desc">In nieuwere Android-versies zie je meerdere toestemmingsverzoeken. Geef toegang tot audiobestanden en meldingen voor de beste ervaring.</string>

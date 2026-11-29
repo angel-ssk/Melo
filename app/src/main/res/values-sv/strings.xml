@@ -406,7 +406,7 @@
     <string name="common_home">Hem</string>
     <string name="common_library">Bibliotek</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Din musik, din Melo</string>
+    <string name="splash_tagline">Din musik förblir din</string>
     <string name="splash_ready">Redo att groove!</string>
     <!-- Audio Quality -->
     
@@ -434,7 +434,7 @@
     <string name="updates_channel_desc">Välj vilken uppdateringskanal du vill följa:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Välkommen till</string>
-    <string name="onboarding_welcome_subtitle">Din musik, din Melo</string>
+    <string name="onboarding_welcome_subtitle">Din musik förblir din</string>
     <string name="onboarding_get_started">Kom igång</string>
     <string name="onboarding_android13_notice">Android 13+ meddelande</string>
     <string name="onboarding_android13_desc">På nyare Android-versioner kommer du att se flera behörighetsförfrågningar. Bevilja åtkomst till ljudfiler och aviseringar för den bästa upplevelsen.</string>

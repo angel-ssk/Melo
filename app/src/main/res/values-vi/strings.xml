@@ -395,7 +395,7 @@
     <string name="common_home">Trang chủ</string>
     <string name="common_library">Thư viện</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Âm nhạc của bạn, Melo của bạn</string>
+    <string name="splash_tagline">Âm nhạc của bạn vẫn là của bạn</string>
     <string name="splash_ready">Sẵn sàng lao vào!</string>
     <!-- Audio Quality -->
     
@@ -423,7 +423,7 @@
     <string name="updates_channel_desc">Chọn kênh cập nhật để theo dõi:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Chào mừng đến với</string>
-    <string name="onboarding_welcome_subtitle">Âm nhạc của bạn, Melo của bạn</string>
+    <string name="onboarding_welcome_subtitle">Âm nhạc của bạn vẫn là của bạn</string>
     <string name="onboarding_get_started">Bắt đầu</string>
     <string name="onboarding_android13_notice">Android 13+ Thông báo</string>
     <string name="onboarding_android13_desc">Trên các phiên bản Android mới hơn, bạn sẽ thấy nhiều yêu cầu cấp quyền. Vui lòng cấp quyền truy cập vào tệp âm thanh và thông báo để có trải nghiệm tốt nhất.</string>

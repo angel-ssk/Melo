@@ -428,7 +428,7 @@
     <string name="common_home">Главная страница</string>
     <string name="common_library">Библиотека</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Ваша музыка, ваш Melo</string>
+    <string name="splash_tagline">Ваша музыка остаётся вашей</string>
     <string name="splash_ready">Готовы к работе!</string>
     <!-- Audio Quality -->
     
@@ -456,7 +456,7 @@
     <string name="updates_channel_desc">Выберите, за каким каналом обновлений следить:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Добро пожаловать в</string>
-    <string name="onboarding_welcome_subtitle">Ваша музыка, ваш Melo</string>
+    <string name="onboarding_welcome_subtitle">Ваша музыка остаётся вашей</string>
     <string name="onboarding_get_started">Начало работы</string>
     <string name="onboarding_android13_notice">Android 13+ Уведомление</string>
     <string name="onboarding_android13_desc">В более новых версиях Android вы увидите несколько запросов на разрешения. Для удобства предоставьте доступ к аудиофайлам и уведомлениям.</string>

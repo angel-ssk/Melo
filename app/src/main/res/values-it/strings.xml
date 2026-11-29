@@ -417,7 +417,7 @@
     <string name="common_home">Casa</string>
     <string name="common_library">Biblioteca</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">La tua musica, il tuo Melo</string>
+    <string name="splash_tagline">La tua musica resta tua</string>
     <string name="splash_ready">Pronti a scatenarti!</string>
     <!-- Audio Quality -->
     
@@ -445,7 +445,7 @@
     <string name="updates_channel_desc">Scegli quale canale di aggiornamento seguire:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Benvenuto a</string>
-    <string name="onboarding_welcome_subtitle">La tua musica, il tuo Melo</string>
+    <string name="onboarding_welcome_subtitle">La tua musica resta tua</string>
     <string name="onboarding_get_started">Inizia</string>
     <string name="onboarding_android13_notice">Android 13+ Avviso</string>
     <string name="onboarding_android13_desc">Nelle versioni più recenti di Android vedrai più richieste di autorizzazione. Concedi l\'accesso ai file audio e alle notifiche per la migliore esperienza.</string>

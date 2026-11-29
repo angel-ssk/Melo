@@ -395,7 +395,7 @@
     <string name="common_home">บ้าน</string>
     <string name="common_library">ห้องสมุด</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">เพลงของคุณ Melo ของคุณ</string>
+    <string name="splash_tagline">เพลงของคุณยังคงเป็นของคุณ</string>
     <string name="splash_ready">พร้อมลุย!</string>
     <!-- Audio Quality -->
     
@@ -423,7 +423,7 @@
     <string name="updates_channel_desc">เลือกช่องทางการอัพเดตที่จะติดตาม:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">ยินดีต้อนรับสู่</string>
-    <string name="onboarding_welcome_subtitle">เพลงของคุณ Melo ของคุณ</string>
+    <string name="onboarding_welcome_subtitle">เพลงของคุณยังคงเป็นของคุณ</string>
     <string name="onboarding_get_started">เริ่มต้นเลย</string>
     <string name="onboarding_android13_notice">Android ประกาศเกี่ยวกับ 13+</string>
     <string name="onboarding_android13_desc">ในเวอร์ชัน Android ที่ใหม่กว่า คุณจะเห็นคำขอสิทธิ์หลายรายการ โปรดให้สิทธิ์การเข้าถึงไฟล์เสียงและการแจ้งเตือนเพื่อประสบการณ์ที่ดีที่สุด</string>

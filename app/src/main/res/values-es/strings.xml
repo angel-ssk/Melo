@@ -417,7 +417,7 @@
     <string name="common_home">Inicio</string>
     <string name="common_library">Biblioteca</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">Tu música, tu Melo</string>
+    <string name="splash_tagline">La música sigue siendo tuya</string>
     <string name="splash_ready">¡Listo para bailar!</string>
     <!-- Audio Quality -->
     
@@ -445,7 +445,7 @@
     <string name="updates_channel_desc">Elija qué canal de actualización seguir:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">Bienvenido a</string>
-    <string name="onboarding_welcome_subtitle">Tu música, tu Melo</string>
+    <string name="onboarding_welcome_subtitle">La música sigue siendo tuya</string>
     <string name="onboarding_get_started">Comience</string>
     <string name="onboarding_android13_notice">Android 13+ Aviso</string>
     <string name="onboarding_android13_desc">En las versiones más recientes de Android, verás múltiples solicitudes de permiso. Conceda acceso a archivos de audio y notificaciones para disfrutar de la mejor experiencia.</string>
@@ -3322,7 +3322,7 @@
     <string name="licenses_category_tools">Lenguaje y herramientas</string>
     <string name="melocookiewidget_melo_logo">Logo de Melo</string>
     <string name="melolyricswidget_no_lyrics_available">No hay letras disponibles</string>
-    <string name="melolyricswidget_tagline">Tu música, tu Melo</string>
+    <string name="melolyricswidget_tagline">La música sigue siendo tuya</string>
     <string name="melolyricswidget_open_to_play">Abre Melo para reproducir música</string>
     <string name="melostatswidget_listening">escucha</string>
     <string name="melowidgetpreview_lyrics_widget">Widget de letras</string>

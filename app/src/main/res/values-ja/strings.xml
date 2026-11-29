@@ -395,7 +395,7 @@
     <string name="common_home">ホーム</string>
     <string name="common_library">ライブラリ</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">あなたの音楽、あなたの Melo</string>
+    <string name="splash_tagline">あなたの音楽は、あなたのまま</string>
     <string name="splash_ready">準備完了!</string>
     <!-- Audio Quality -->
     
@@ -423,7 +423,7 @@
     <string name="updates_channel_desc">フォローする更新チャネルを選択します:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">ようこそ</string>
-    <string name="onboarding_welcome_subtitle">あなたの音楽、あなたの Melo</string>
+    <string name="onboarding_welcome_subtitle">あなたの音楽は、あなたのまま</string>
     <string name="onboarding_get_started">始めましょう</string>
     <string name="onboarding_android13_notice">Android 13以降の通知</string>
     <string name="onboarding_android13_desc">新しい Android バージョンでは、複数の権限リクエストが表示されます。最高のエクスペリエンスを得るために、オーディオ ファイルと通知へのアクセスを許可してください。</string>

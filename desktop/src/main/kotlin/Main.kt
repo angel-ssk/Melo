@@ -384,7 +384,7 @@ fun main(args: Array<String> = emptyArray()) {
                 exitApp()
             }
         },
-        title = "Melo — Tu música, tu Melo",
+        title = "Melo — La música sigue siendo tuya",
         icon = painterResource("icons/icon.png"),
         state = windowState,
         onPreviewKeyEvent = { keyEvent ->

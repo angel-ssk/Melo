@@ -406,7 +406,7 @@
     <string name="common_home">বাড়ি</string>
     <string name="common_library">লাইব্রেরি</string>
     <!-- Splash/Loading -->
-    <string name="splash_tagline">আপনার সঙ্গীত, আপনার Melo</string>
+    <string name="splash_tagline">আপনার সঙ্গীত আপনারই থাকুক</string>
     <string name="splash_ready">খাঁজ কাটার জন্য প্রস্তুত!</string>
     <!-- Audio Quality -->
     
@@ -434,7 +434,7 @@
     <string name="updates_channel_desc">কোন আপডেট চ্যানেল অনুসরণ করতে হবে তা বেছে নিন:</string>
     <!-- Onboarding -->
     <string name="onboarding_welcome_to">স্বাগতম</string>
-    <string name="onboarding_welcome_subtitle">আপনার সঙ্গীত, আপনার Melo</string>
+    <string name="onboarding_welcome_subtitle">আপনার সঙ্গীত আপনারই থাকুক</string>
     <string name="onboarding_get_started">শুরু করুন</string>
     <string name="onboarding_android13_notice">Android ১৩+ বিজ্ঞপ্তি</string>
     <string name="onboarding_android13_desc">নতুন Android সংস্করণে, আপনি একাধিক অনুমতির অনুরোধ দেখতে পাবেন। সর্বোত্তম অভিজ্ঞতার জন্য অনুগ্রহ করে অডিও ফাইল এবং বিজ্ঞপ্তিগুলিতে অ্যাক্সেস মঞ্জুর করুন৷</string>

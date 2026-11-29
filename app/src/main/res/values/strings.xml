@@ -430,7 +430,7 @@
 <string name="common_melo">Melo</string>
     <string name="common_home">Home</string>
     <string name="common_library">Library</string>
-<string name="splash_tagline">Your Music, Your Melo</string>
+<string name="splash_tagline">Your music stays yours</string>
     <string name="splash_ready">Ready to groove!</string>
 
 <string name="nav_no_matching_songs">No matching songs found</string>
@@ -457,7 +457,7 @@
     <string name="updates_channel_beta_desc">Receive pre-releases and release candidates.</string>
     <string name="updates_channel_nightly_desc">Receive bleeding-edge nightly builds compiled from the main branch.</string>
     <string name="onboarding_welcome_to">Welcome to</string>
-    <string name="onboarding_welcome_subtitle">Your Music, Your Melo</string>
+    <string name="onboarding_welcome_subtitle">Your music stays yours</string>
     <string name="onboarding_get_started">Get Started</string>
     <string name="onboarding_android13_notice">Android 13+ Notice</string>
     <string name="onboarding_android13_desc">On newer Android versions, you\'ll see multiple permission requests. Please grant access to audio files and notifications for the best experience.</string>
@@ -2830,7 +2830,7 @@
     <!-- Widget content descriptions -->
     <string name="melocookiewidget_melo_logo">Melo Logo</string>
     <string name="melolyricswidget_no_lyrics_available">No lyrics available</string>
-    <string name="melolyricswidget_tagline">Your Music, Your Melo</string>
+    <string name="melolyricswidget_tagline">Your music stays yours</string>
     <string name="melolyricswidget_open_to_play">Open Melo to play some music</string>
     <string name="melostatswidget_listening">listening</string>
     <string name="melowidgetpreview_lyrics_widget">Lyrics Widget</string>

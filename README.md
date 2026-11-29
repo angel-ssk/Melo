@@ -8,7 +8,7 @@
 
 # Melo
 
-**Tu música, tu Melo.**
+**La música sigue siendo tuya.**
 
 🎵 Reproductor de música **local** para Android, con **Material 3 Expressive**, español completo y optimizaciones para gama baja.
 
