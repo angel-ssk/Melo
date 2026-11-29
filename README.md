@@ -92,49 +92,6 @@ Melo es un reproductor de música **local**: lee tu biblioteca del dispositivo y
 </table>
 </div>
 
-### Tablet
-
-<div align="center">
-<table>
-<tr>
-<td align="center" width="25%">
-<img src="assets/ScreenShots/Tablet/Player.png" alt="Reproductor" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>▶️ Reproductor</b>
-</td>
-<td align="center" width="25%">
-<img src="assets/ScreenShots/Tablet/Library.png" alt="Biblioteca" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>📚 Biblioteca</b>
-</td>
-<td align="center" width="25%">
-<img src="assets/ScreenShots/Tablet/Lyrics_View.png" alt="Letras" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>🎤 Letras</b>
-</td>
-<td align="center" width="25%">
-<img src="assets/ScreenShots/Tablet/Album.png" alt="Álbum" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>💿 Álbum</b>
-</td>
-</tr>
-<tr>
-<td align="center">
-<img src="assets/ScreenShots/Tablet/Search.png" alt="Búsqueda" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>🔍 Búsqueda</b>
-</td>
-<td align="center">
-<img src="assets/ScreenShots/Tablet/Melo_Stats.png" alt="Estadísticas" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>📊 Estadísticas</b>
-</td>
-<td align="center">
-<img src="assets/ScreenShots/Tablet/Settings.png" alt="Ajustes" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>⚙️ Ajustes</b>
-</td>
-<td align="center">
-<img src="assets/ScreenShots/Tablet/About.png" alt="Acerca de" width="240" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"/>
-<br/><b>ℹ️ Acerca de</b>
-</td>
-</tr>
-</table>
-</div>
-
 ---
 
 ## 📥 Descarga e instalación
